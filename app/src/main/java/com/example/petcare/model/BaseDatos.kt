@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import java.util.Locale
 
-class BaseDatos(context: Context) : SQLiteOpenHelper(context, "petcare.db", null, 1) {
+class BaseDatos(context: Context, nombreBase: String = "petcare.db") : SQLiteOpenHelper(context, nombreBase, null, 1) {
 
     override fun onConfigure(db: SQLiteDatabase) {
         super.onConfigure(db)
@@ -41,8 +41,7 @@ class BaseDatos(context: Context) : SQLiteOpenHelper(context, "petcare.db", null
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // La primera versión de la base de datos es la del Hito 3.
-        // Antes de aumentar su versión se deben añadir migraciones sin borrar datos.
+
     }
 
     private fun leerMascota(cursor: Cursor): Mascota {
@@ -95,7 +94,14 @@ class BaseDatos(context: Context) : SQLiteOpenHelper(context, "petcare.db", null
         return writableDatabase.update("mascotas", valores, "id = ?", arrayOf(mascota.id.toString())) == 1
     }
 
-    // 0: no existe; 1: eliminada; 2: tiene recordatorios pendientes.
+    fun contarPendientes(id: Long): Int {
+        readableDatabase.rawQuery("SELECT COUNT(*) FROM recordatorios WHERE mascota_id = ? AND cumplido = 0",
+            arrayOf(id.toString())).use { cursor ->
+            cursor.moveToFirst()
+            return cursor.getInt(0)
+        }
+    }
+
     fun eliminarMascota(id: Long): Int {
         val db = writableDatabase
         db.beginTransaction()

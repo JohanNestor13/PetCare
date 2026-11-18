@@ -152,3 +152,20 @@ El Hito 1 solo usaba cinco objetos estáticos y sus formularios no guardaban dat
 Cómo se resolvió:
 
 Se creó BaseDatos con mascotas y recordatorios relacionados por clave foránea. No se insertan ejemplos al iniciar. Esta fase parte del Hito 1; no se dispone del enunciado ni de una entrega del Hito 2. Implementación realizada con apoyo de Codex.
+
+
+Entrada 9 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se separaron las reglas de negocio en negocio y se añadieron 22 pruebas unitarias de límites y casos inválidos.
+
+Qué dificultad apareció:
+
+Las validaciones del Hito 1 estaban dentro de las Activities y no había reglas para datos persistentes.
+
+Cómo se resolvió:
+
+ReglasNegocio valida nombre, especie, raza, peso, descripción y hora. PetCareServicio aplica nombre único, existencia de mascota y bloqueo de borrado con recordatorios pendientes. Los resultados se comunican con códigos, sin textos de interfaz en la capa de negocio.
