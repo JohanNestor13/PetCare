@@ -169,3 +169,20 @@ Las validaciones del Hito 1 estaban dentro de las Activities y no había reglas 
 Cómo se resolvió:
 
 ReglasNegocio valida nombre, especie, raza, peso, descripción y hora. PetCareServicio aplica nombre único, existencia de mascota y bloqueo de borrado con recordatorios pendientes. Los resultados se comunican con códigos, sin textos de interfaz en la capa de negocio.
+
+
+Entrada 10 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se conectaron el formulario, el listado y el detalle de mascotas al servicio de negocio y SQLite.
+
+Qué dificultad apareció:
+
+El registro anterior solo mostraba un mensaje y el detalle recibía una copia fija del objeto.
+
+Cómo se resolvió:
+
+Ahora se crea o edita según el ID, la lista se vuelve a consultar al regresar, el detalle lee datos actuales y el borrado pide confirmación. La lista incluye estados de carga, vacío y error con reintento. Los accesos de guardado y las consultas de lista se ejecutan fuera del hilo de interfaz.
