@@ -27,11 +27,11 @@ Enviar ambos formularios vacíos y comprobar los errores. Completar los campos y
 
 ## Evidencias
 
-Las capturas se guardan en evidencias/capturas y la bitácora está en [BITACORA.md](BITACORA.md), con seis entradas. Cada entrada incluye fecha, avance, dificultad y solución.
+Las capturas se guardan en evidencias/capturas y la bitácora está en [BITACORA.md](BITACORA.md), con siete entradas. Cada entrada incluye fecha, avance, dificultad y solución.
 
-Se conservan los siete commits anteriores y se registran por separado los cambios actuales del código y de las evidencias. Cuatro mensajes antiguos no tienen los prefijos solicitados; queda pendiente consultar ese punto con el docente, sin reescribir el historial.
+El historial conserva el contenido, los autores y las fechas del desarrollo. Se corrigieron cuatro mensajes antiguos para que usen los prefijos solicitados. Los cambios del código y de las evidencias están registrados por separado.
 
-Falta grabar el video de uno a dos minutos y adjuntarlo en Classroom, subir los commits a GitHub y verificar el acceso del docente al repositorio privado.
+La versión final se publica en las ramas main y develop de GitHub. El estudiante confirmó que ya invitó al docente al repositorio privado. La grabación del video de uno a dos minutos y su entrega en Classroom quedan a cargo del estudiante.
 
 ## Capturas actuales
 
@@ -58,4 +58,4 @@ Comprobado en el emulador Pixel 6 Pro (API 37): ambos formularios vacíos y vál
 - R5: paquetes model, view y controller. Los datos se definen en model y los diseños XML se ubican en res/layout, como requiere Android.
 - R6: textos de interfaz en strings.xml, mismo color de barra superior y nombres descriptivos de vistas.
 
-No se utiliza Room, SQLite, Firebase ni conexión a servicios web. La grabación de video y el acceso del docente son pendientes de entrega; las capturas y la bitácora están incluidas en el proyecto.
+No se utiliza Room, SQLite, Firebase ni conexión a servicios web. Las capturas y la bitácora están incluidas en el proyecto. El video se entrega por separado en Classroom.

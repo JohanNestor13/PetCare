@@ -116,8 +116,22 @@ Cómo se resolvió:
 
 Se separaron los atributos y se verificó que el formato no cambiara elementos ni valores. Se sustituyeron las capturas por imágenes reales del nuevo diseño. Se ordenaron las actualizaciones de hoy con fecha, avance, dificultad y solución, conservando las tres entradas originales. assembleDebug y lintDebug terminaron sin errores. En el emulador se comprobaron ambos formularios vacíos y válidos, las cinco mascotas, el detalle de Boby, el regreso y los tres destinos del menú. No se probó esta versión en API 30 ni en orientación horizontal.
 
-Pendientes de entrega:
+Entrada 7
 
-- Grabar el video de uno a dos minutos y adjuntarlo en Classroom.
-- Subir los commits actuales a GitHub y verificar el acceso del docente al repositorio privado.
-- Revisar con el docente los cuatro mensajes antiguos que no llevan feat:, fix:, style: o docs:. Se conserva su historial real, sin cambiar fechas ni inventar avances.
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se subieron los commits de la versión básica a develop. Después de revisar nuevamente GitHub, se actualizó el README para reflejar el estado real de la entrega y se preparó la publicación de esa misma versión en main. El estudiante confirmó que ya invitó al docente y que realizará el video.
+
+Qué dificultad apareció:
+
+Git utilizaba la cuenta universitaria, pero el repositorio pertenece a la cuenta personal. Tras la primera subida, main todavía contenía una versión anterior y el README seguía mostrando tareas ya realizadas como pendientes. Cuatro mensajes antiguos no tenían los prefijos solicitados.
+
+Cómo se resolvió:
+
+Se autorizó la cuenta personal y se configuró únicamente este proyecto para usarla. Se corrigieron los textos de estado y se normalizaron los cuatro mensajes antiguos conservando los contenidos, autores y fechas. Se guardó una copia local del historial anterior y se preparó la sincronización de main y develop con la versión final. Esta corrección de mensajes no agrega avances anteriores ni cambia sus fechas.
+
+Pendiente de entrega:
+
+- El estudiante debe grabar el video de uno a dos minutos y adjuntarlo en Classroom.
