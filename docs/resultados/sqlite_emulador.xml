@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="12" failures="0" errors="0" skipped="0" time="8.843" timestamp="2026-11-18T00:53:41" hostname="localhost">
+  <testsuite name="com.example.petcare.PersistenciaTest" tests="12" failures="0" errors="0" skipped="0" time="3.894" timestamp="2026-11-18T00:53:41" hostname="localhost">
+    <properties>
+      <property name="device" value="Pixel_6_Pro(AVD) - 17" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="baseNuevaSinDatosFijos" classname="com.example.petcare.PersistenciaTest" time="0.107" />
+    <testcase name="pendientesBloqueanElBorrado" classname="com.example.petcare.PersistenciaTest" time="0.163" />
+    <testcase name="cumplidosPermitenBorradoEnCascada" classname="com.example.petcare.PersistenciaTest" time="0.147" />
+    <testcase name="nombreUnicodeUnico" classname="com.example.petcare.PersistenciaTest" time="0.733" />
+    <testcase name="persisteAlCrearOtroServicio" classname="com.example.petcare.PersistenciaTest" time="0.618" />
+    <testcase name="sinMascotaNoGuardaRecordatorio" classname="com.example.petcare.PersistenciaTest" time="0.157" />
+    <testcase name="crudRecordatorio" classname="com.example.petcare.PersistenciaTest" time="0.54" />
+    <testcase name="horaInvalidaNoSeGuarda" classname="com.example.petcare.PersistenciaTest" time="0.282" />
+    <testcase name="editarSinCambiarNombreEsValido" classname="com.example.petcare.PersistenciaTest" time="0.357" />
+    <testcase name="crudMascota" classname="com.example.petcare.PersistenciaTest" time="0.283" />
+    <testcase name="sqliteRechazaClaveForaneaInexistente" classname="com.example.petcare.PersistenciaTest" time="0.126" />
+    <testcase name="nombreUnicoSinMayusculasNiEspaciosExternos" classname="com.example.petcare.PersistenciaTest" time="0.381" />
+  </testsuite>
+</testsuites>

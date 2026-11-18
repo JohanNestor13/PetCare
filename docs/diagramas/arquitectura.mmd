@@ -1,0 +1,8 @@
+flowchart LR
+    A[Activities y layouts] --> B[PetCareServicio]
+    B --> C[ReglasNegocio]
+    B --> D[BaseDatos]
+    D --> E[(SQLite petcare.db)]
+    B --> F[Resultado]
+    F --> G[Mensajes / strings.xml]
+    G --> A

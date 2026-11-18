@@ -203,3 +203,37 @@ El formulario anterior no tenía una lista para recuperar o modificar recordator
 Cómo se resolvió:
 
 El selector consulta mascotas persistidas. Si no hay mascotas muestra el motivo y permite registrar una. Los recordatorios se editan al pulsar una fila y se eliminan con confirmación. Se retiró RepositorioEjemplo. Las notificaciones quedan fuera de este avance y se informa de ello en pantalla.
+
+
+Entrada 12 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se ejecutaron 22 pruebas unitarias y 12 pruebas de integración SQLite, y se recorrió el CRUD desde las pantallas. Se extrajeron copias de petcare.db y capturas de la misma información.
+
+Qué dificultad apareció:
+
+El sistema del emulador mostró bloqueos durante la captura de evidencias. Además, la ejecución instrumentada retiró la app al finalizar.
+
+Cómo se resolvió:
+
+Se detuvo el proceso de compilación ya terminado, se reinició el emulador y se reinstaló el APK de prueba. El recorrido verificó crear, consultar, editar y eliminar ambas entidades, el cierre y reapertura y cuatro casos de reglas. Las bases extraídas se comprobaron con PRAGMA integrity_check. No se modificaron datos para fabricar las evidencias.
+
+
+Entrada 13 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se documentaron el alcance, el modelo de datos, los diagramas de arquitectura y secuencia, las pruebas y el informe PDF del Hito 3.
+
+Qué dificultad apareció:
+
+No se dispone del Hito 2 ni del alcance final completo. El documento exige evidencias que no deben confundirse con tareas todavía pendientes, especialmente el video y la prueba física.
+
+Cómo se resolvió:
+
+El informe declara la base real del Hito 1, las estimaciones de avance y las limitaciones. Se eligieron arquitectura y secuencia como evidencias complementarias. El video narrado de tres a cinco minutos queda pendiente del estudiante. Las seis entradas de este avance corresponden al trabajo real del 17/11/2026, no a sesiones inventadas del Hito 2.

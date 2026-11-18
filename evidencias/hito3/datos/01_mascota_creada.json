@@ -1,0 +1,15 @@
+{
+  "etapa": "01_mascota_creada",
+  "mascotas": [
+    {
+      "id": 1,
+      "nombre": "LunaH3",
+      "nombre_clave": "lunah3",
+      "especie": "Perro",
+      "raza": "Mestizo",
+      "peso": 4.5,
+      "vacunado": 0
+    }
+  ],
+  "recordatorios": []
+}

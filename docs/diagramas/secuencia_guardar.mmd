@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant UI as FormMascotaActivity
+    participant S as PetCareServicio
+    participant R as ReglasNegocio
+    participant DB as BaseDatos / SQLite
+    UI->>S: guardarMascota(datos)
+    S->>R: validarMascota
+    R-->>S: Resultado
+    alt Datos inválidos
+        S-->>UI: error sin escritura
+    else Datos válidos
+        S->>DB: nombreOcupado(nombre, id)
+        DB-->>S: libre u ocupado
+        alt Nombre ocupado
+            S-->>UI: NOMBRE_DUPLICADO
+        else Nombre libre
+            S->>DB: INSERT o UPDATE
+            DB-->>S: filas modificadas
+            S-->>UI: OK o error
+        end
+    end
