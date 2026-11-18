@@ -67,9 +67,25 @@
                 android:text="@string/vacunado"
                 android:textSize="18sp" />
 
-            <Button android:id="@+id/btnEditarMascota" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/editar" />
-            <Button android:id="@+id/btnEliminarMascota" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/eliminar" />
-            <TextView android:id="@+id/tvEstadoDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:accessibilityLiveRegion="polite" />
+            <Button
+                android:id="@+id/btnEditarMascota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/editar" />
+
+            <Button
+                android:id="@+id/btnEliminarMascota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/eliminar" />
+
+            <TextView
+                android:id="@+id/tvEstadoDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:accessibilityLiveRegion="polite" />
+
         </LinearLayout>
 
     </ScrollView>

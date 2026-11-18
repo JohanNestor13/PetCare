@@ -44,6 +44,10 @@
             android:name=".controller.DetalleMascotaActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".controller.ListaRecordatoriosActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

@@ -105,7 +105,13 @@
                 android:layout_marginTop="12dp"
                 android:text="@string/guardar" />
 
-            <TextView android:id="@+id/tvEstadoFormulario" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:accessibilityLiveRegion="polite" />
+            <TextView
+                android:id="@+id/tvEstadoFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:accessibilityLiveRegion="polite" />
+
         </LinearLayout>
 
     </ScrollView>

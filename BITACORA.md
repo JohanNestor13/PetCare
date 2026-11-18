@@ -186,3 +186,20 @@ El registro anterior solo mostraba un mensaje y el detalle recibía una copia fi
 Cómo se resolvió:
 
 Ahora se crea o edita según el ID, la lista se vuelve a consultar al regresar, el detalle lee datos actuales y el borrado pide confirmación. La lista incluye estados de carga, vacío y error con reintento. Los accesos de guardado y las consultas de lista se ejecutan fuera del hilo de interfaz.
+
+
+Entrada 11 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se implementó el CRUD completo de recordatorios, el estado pendiente/cumplido y el acceso desde inicio y menú.
+
+Qué dificultad apareció:
+
+El formulario anterior no tenía una lista para recuperar o modificar recordatorios y usaba mascotas fijas.
+
+Cómo se resolvió:
+
+El selector consulta mascotas persistidas. Si no hay mascotas muestra el motivo y permite registrar una. Los recordatorios se editan al pulsar una fila y se eliminan con confirmación. Se retiró RepositorioEjemplo. Las notificaciones quedan fuera de este avance y se informa de ello en pantalla.

@@ -20,6 +20,10 @@ class MainActivity : AppCompatActivity() {
         val btnLista = findViewById<Button>(R.id.btnIrLista)
         val btnRecordatorio = findViewById<Button>(R.id.btnIrRecordatorio)
 
+        findViewById<Button>(R.id.btnIrRecordatorios).setOnClickListener {
+            startActivity(Intent(this, ListaRecordatoriosActivity::class.java))
+        }
+
         btnRegistro.setOnClickListener {
             val intent = Intent(this, FormMascotaActivity::class.java)
             startActivity(intent)
@@ -43,6 +47,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            R.id.opcion_recordatorios -> {
+                startActivity(Intent(this, ListaRecordatoriosActivity::class.java))
+                return true
+            }
             R.id.opcion_registro -> {
                 val intent = Intent(this, FormMascotaActivity::class.java)
                 startActivity(intent)

@@ -16,10 +16,33 @@
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:title="@string/lista" />
 
-    <Button android:id="@+id/btnNuevaMascota" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/registro" />
-    <ProgressBar android:id="@+id/progreso" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" />
-    <TextView android:id="@+id/tvEstadoLista" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:text="@string/cargando" android:accessibilityLiveRegion="polite" />
-    <Button android:id="@+id/btnReintentar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reintentar" android:visibility="gone" />
+    <Button
+        android:id="@+id/btnNuevaMascota"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/registro" />
+
+    <ProgressBar
+        android:id="@+id/progreso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <TextView
+        android:id="@+id/tvEstadoLista"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="@string/cargando"
+        android:accessibilityLiveRegion="polite" />
+
+    <Button
+        android:id="@+id/btnReintentar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/reintentar"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvListaMascotas"
         android:layout_width="match_parent"
