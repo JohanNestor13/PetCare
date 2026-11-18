@@ -1,43 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">PetCare</string>
-  <string name="inicio">Inicio</string>
-  <string name="bienvenida">Bienvenido a PetCare</string>
-  <string name="registro">Registrar mascota</string>
-  <string name="lista">Lista de mascotas</string>
-  <string name="recordatorio">Registrar recordatorio</string>
-  <string name="detalle">Detalle de mascota</string>
-  <string name="nombre">Nombre</string>
-  <string name="hint_nombre">Nombre de la mascota</string>
-  <string name="especie">Especie</string>
-  <string name="raza">Raza</string>
-  <string name="hint_raza">Raza de la mascota</string>
-  <string name="peso">Peso (kg)</string>
-  <string name="hint_peso">Ejemplo: 4.5</string>
-  <string name="vacunado">Está vacunado</string>
-  <string name="guardar">Guardar</string>
-  <string name="campo_vacio">Completa este campo</string>
-  <string name="peso_invalido">Ingresa un peso mayor que cero</string>
-  <string name="formulario_valido">Datos correctos. En este hito no se guardan.</string>
-  <string name="mascota">Mascota</string>
-  <string name="descripcion">Descripción</string>
-  <string name="hint_descripcion">Ejemplo: Vacuna anual</string>
-  <string name="hora">Hora</string>
-  <string name="hint_hora">Ejemplo: 08:30</string>
-  <string name="repetir">Repetir recordatorio</string>
-  <string name="datos_fila">%1$s - %2$s</string>
-  <string name="nombre_detalle">Nombre: %1$s</string>
-  <string name="especie_detalle">Especie: %1$s</string>
-  <string name="raza_detalle">Raza: %1$s</string>
-  <string name="peso_detalle">Peso: %1$.1f kg</string>
-  <string name="vacuna_detalle">Vacunado: %1$s</string>
-  <string name="si">Sí</string>
-  <string name="no">No</string>
-  <string name="sin_mascota">No se recibió la mascota</string>
-  <string name="volver">Volver</string>
-  <string-array name="especies">
-    <item>Perro</item>
-    <item>Gato</item>
-    <item>Ave</item>
-    <item>Conejo</item>
-  </string-array>
+    <string name="app_name">PetCare</string>
+    <string name="inicio">Inicio</string>
+    <string name="bienvenida">Bienvenido a PetCare</string>
+    <string name="registro">Registrar mascota</string>
+    <string name="lista">Lista de mascotas</string>
+    <string name="recordatorio">Registrar recordatorio</string>
+    <string name="detalle">Detalle de mascota</string>
+    <string name="nombre">Nombre</string>
+    <string name="hint_nombre">Nombre de la mascota</string>
+    <string name="especie">Especie</string>
+    <string name="raza">Raza</string>
+    <string name="hint_raza">Raza de la mascota</string>
+    <string name="peso">Peso (kg)</string>
+    <string name="hint_peso">Ejemplo: 4.5</string>
+    <string name="vacunado">Está vacunado</string>
+    <string name="guardar">Guardar</string>
+    <string name="campo_vacio">Completa este campo</string>
+    <string name="peso_invalido">El peso debe ser mayor que cero y no superar 200 kg.</string>
+    <string name="formulario_valido">Datos guardados</string>
+    <string name="mascota">Mascota</string>
+    <string name="descripcion">Descripción</string>
+    <string name="hint_descripcion">Ejemplo: Vacuna anual</string>
+    <string name="hora">Hora</string>
+    <string name="hint_hora">Ejemplo: 08:30</string>
+    <string name="repetir">Repetir recordatorio</string>
+    <string name="datos_fila">%1$s - %2$s</string>
+    <string name="nombre_detalle">Nombre: %1$s</string>
+    <string name="especie_detalle">Especie: %1$s</string>
+    <string name="raza_detalle">Raza: %1$s</string>
+    <string name="peso_detalle">Peso: %1$.1f kg</string>
+    <string name="vacuna_detalle">Vacunado: %1$s</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+    <string name="sin_mascota">No se recibió la mascota</string>
+    <string name="volver">Volver</string>
+    <string-array name="especies">
+        <item>Perro</item>
+        <item>Gato</item>
+        <item>Ave</item>
+        <item>Conejo</item>
+    </string-array>
+    <string name="lista_recordatorios">Lista de recordatorios</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="nuevo">Nuevo</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="cargando">Cargando datos…</string>
+    <string name="guardando">Guardando…</string>
+    <string name="guardado">Datos guardados</string>
+    <string name="eliminado">Registro eliminado</string>
+    <string name="confirmar_eliminar">¿Eliminar este registro?</string>
+    <string name="sin_mascotas">Todavía no hay mascotas. Registra la primera.</string>
+    <string name="sin_recordatorios">Todavía no hay recordatorios.</string>
+    <string name="error_bd">No se pudo acceder a los datos. Intenta nuevamente.</string>
+    <string name="no_encontrado">El registro ya no existe.</string>
+    <string name="nombre_invalido">El nombre debe tener entre 2 y 50 caracteres.</string>
+    <string name="especie_invalida">Selecciona una especie de la lista.</string>
+    <string name="raza_invalida">La raza debe tener entre 2 y 60 caracteres.</string>
+    <string name="nombre_duplicado">Ya existe una mascota con ese nombre.</string>
+    <string name="descripcion_invalida">La descripción debe tener entre 3 y 120 caracteres.</string>
+    <string name="hora_invalida">Usa una hora válida en formato HH:mm, por ejemplo 08:30.</string>
+    <string name="mascota_requerida">Primero registra o selecciona una mascota existente.</string>
+    <string name="tiene_pendientes">No se puede eliminar: la mascota tiene recordatorios pendientes. Complétalos o elimínalos primero.</string>
+    <string name="cumplido">Recordatorio cumplido</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_cumplido">Cumplido</string>
+    <string name="recordatorio_fila">%1$s · %2$s · %3$s</string>
+    <string name="instruccion_recordatorios">Pulsa un recordatorio para editarlo. Mantén pulsado para eliminarlo.</string>
+    <string name="sin_notificaciones">Los recordatorios se guardan en este dispositivo. Esta versión no envía notificaciones.</string>
+    <string name="editar_mascota">Editar mascota</string>
+    <string name="editar_recordatorio">Editar recordatorio</string>
+    <string name="eliminando">Eliminando…</string>
 </resources>

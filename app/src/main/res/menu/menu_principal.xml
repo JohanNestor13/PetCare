@@ -14,4 +14,8 @@
         android:id="@+id/opcion_recordatorio"
         android:title="@string/recordatorio" />
 
+    <item
+        android:id="@+id/opcion_recordatorios"
+        android:title="@string/lista_recordatorios" />
+
 </menu>

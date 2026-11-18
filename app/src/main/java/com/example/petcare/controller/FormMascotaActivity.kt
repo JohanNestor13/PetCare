@@ -1,14 +1,14 @@
 package com.example.petcare.controller
 
 import android.os.Bundle
-import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Spinner
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import com.example.petcare.R
+import com.example.petcare.model.Mascota
+import com.example.petcare.negocio.PetCareServicio
+import com.example.petcare.negocio.Resultado
+import com.example.petcare.view.Mensajes
 
 class FormMascotaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,44 +17,57 @@ class FormMascotaActivity : AppCompatActivity() {
         setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val etNombre = findViewById<EditText>(R.id.etNombreMascota)
-        val spEspecie = findViewById<Spinner>(R.id.spEspecie)
-        val etRaza = findViewById<EditText>(R.id.etRazaMascota)
-        val etPeso = findViewById<EditText>(R.id.etPesoMascota)
-        val btnGuardar = findViewById<Button>(R.id.btnGuardarMascota)
-
+        val servicio = PetCareServicio(this)
+        val id = intent.getLongExtra("MASCOTA_ID", 0)
+        val nombre = findViewById<EditText>(R.id.etNombreMascota)
+        val especie = findViewById<Spinner>(R.id.spEspecie)
+        val raza = findViewById<EditText>(R.id.etRazaMascota)
+        val peso = findViewById<EditText>(R.id.etPesoMascota)
+        val vacunado = findViewById<CheckBox>(R.id.cbVacunado)
+        val guardar = findViewById<Button>(R.id.btnGuardarMascota)
+        val estado = findViewById<TextView>(R.id.tvEstadoFormulario)
         val especies = resources.getStringArray(R.array.especies)
-        spEspecie.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, especies)
+        especie.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, especies)
 
-        btnGuardar.setOnClickListener {
-            val nombre = etNombre.text.toString().trim()
-            val raza = etRaza.text.toString().trim()
-            val peso = etPeso.text.toString().trim()
-            var esValido = true
-
-            if (nombre.isEmpty()) {
-                etNombre.error = getString(R.string.campo_vacio)
-                esValido = false
-            }
-            if (raza.isEmpty()) {
-                etRaza.error = getString(R.string.campo_vacio)
-                esValido = false
-            }
-            if (peso.isEmpty()) {
-                etPeso.error = getString(R.string.campo_vacio)
-                esValido = false
-            } else {
-                val numero = peso.replace(',', '.').toDoubleOrNull()
-                if (numero == null || !numero.isFinite() || numero <= 0) {
-                    etPeso.error = getString(R.string.peso_invalido)
-                    esValido = false
+        if (id > 0) {
+            supportActionBar?.setTitle(R.string.editar_mascota)
+            try {
+                val mascota = servicio.buscarMascota(id)
+                if (mascota == null) {
+                    estado.setText(R.string.no_encontrado)
+                    guardar.isEnabled = false
+                } else if (savedInstanceState == null) {
+                    nombre.setText(mascota.nombre)
+                    especie.setSelection(especies.indexOf(mascota.especie).coerceAtLeast(0))
+                    raza.setText(mascota.raza)
+                    peso.setText(mascota.peso.toString())
+                    vacunado.isChecked = mascota.vacunado
                 }
+            } catch (error: android.database.sqlite.SQLiteException) {
+                estado.setText(R.string.error_bd)
+                guardar.isEnabled = false
             }
+        }
 
-            if (esValido) {
-                Toast.makeText(this, R.string.formulario_valido, Toast.LENGTH_SHORT).show()
-                finish()
-            }
+        guardar.setOnClickListener {
+            val numero = peso.text.toString().trim().replace(',', '.').toDoubleOrNull() ?: Double.NaN
+            val mascota = Mascota(nombre.text.toString(), especie.selectedItem.toString(),
+                raza.text.toString(), numero, vacunado.isChecked, id)
+            guardar.isEnabled = false
+            estado.setText(R.string.guardando)
+            Thread {
+                val resultado = servicio.guardarMascota(mascota)
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed) {
+                        guardar.isEnabled = true
+                        estado.setText(Mensajes.recurso(resultado))
+                        if (resultado == Resultado.OK) {
+                            Toast.makeText(this, R.string.guardado, Toast.LENGTH_SHORT).show()
+                            finish()
+                        }
+                    }
+                }
+            }.start()
         }
     }
 

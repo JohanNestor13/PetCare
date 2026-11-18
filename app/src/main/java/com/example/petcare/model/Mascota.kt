@@ -7,5 +7,6 @@ data class Mascota(
     val especie: String,
     val raza: String,
     val peso: Double,
-    val vacunado: Boolean
+    val vacunado: Boolean,
+    val id: Long = 0
 ) : Serializable

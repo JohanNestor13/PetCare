@@ -1,0 +1,24 @@
+{
+  "etapa": "07_recordatorio_actualizado",
+  "mascotas": [
+    {
+      "id": 1,
+      "nombre": "LunaH3 Editada",
+      "nombre_clave": "lunah3 editada",
+      "especie": "Perro",
+      "raza": "Mestizo",
+      "peso": 5.5,
+      "vacunado": 0
+    }
+  ],
+  "recordatorios": [
+    {
+      "id": 1,
+      "mascota_id": 1,
+      "descripcion": "ControlH3",
+      "hora": "09:00",
+      "repetir": 0,
+      "cumplido": 1
+    }
+  ]
+}

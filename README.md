@@ -1,61 +1,84 @@
-# PetCare - Hito 1
+# PetCare - Hito 3
 
-Aplicación de ejemplo para registrar mascotas y recordatorios. Los formularios solo validan los campos: no guardan información ni programan alarmas.
+Aplicación Android en Kotlin con diseño básico para gestionar mascotas y recordatorios. Los datos se guardan en SQLite y permanecen al cerrar y volver a abrir la app.
 
-## Pantallas
+## Qué funciona
 
-- Inicio: tres botones y menú de opciones.
-- Registro de mascota: nombre, especie, raza, peso y vacunación.
-- Registro de recordatorio: mascota, descripción, hora y casilla de repetición.
-- Lista: cinco mascotas de ejemplo en un RecyclerView.
-- Detalle: recibe con putExtra la mascota seleccionada y muestra sus datos.
+- Registrar, consultar, editar y eliminar mascotas.
+- Registrar, consultar, editar y eliminar recordatorios relacionados con una mascota.
+- Guardar hora, repetición y estado pendiente o cumplido.
+- Validar datos antes de escribir y explicar los errores.
+- Mostrar carga, lista vacía y error con reintento.
+
+## Cómo usar
+
+1. Registrar una mascota desde inicio o desde la lista.
+2. Abrir su fila para consultar el detalle, editar o eliminar con confirmación.
+3. Registrar un recordatorio eligiendo una mascota existente.
+4. Abrir la lista de recordatorios: pulsar una fila para editar; el formulario permite eliminar. Mantener pulsada la fila también permite eliminar.
+5. Cerrar y volver a abrir la app: los datos siguen guardados.
+
+Las horas y la opción de repetición se conservan, pero esta versión todavía no envía notificaciones.
+
+## Reglas principales
+
+- Nombre de mascota único, de 2 a 50 caracteres, sin distinguir mayúsculas ni espacios externos.
+- Peso finito, mayor que cero y máximo 200 kg.
+- Especie de la lista y raza de 2 a 60 caracteres.
+- Recordatorio con mascota existente, descripción de 3 a 120 caracteres y hora HH:mm válida.
+- No se elimina una mascota con recordatorios pendientes. Si solo tiene cumplidos, la confirmación elimina también esos recordatorios.
 
 ## Organización
 
-- model: Mascota y RepositorioEjemplo.
-- view: MascotaAdapter con su ViewHolder.
-- controller: las cinco Activities.
-- res/layout: diseños XML sencillos con LinearLayout.
+- model: entidades y BaseDatos (SQLiteOpenHelper).
+- negocio: ReglasNegocio y PetCareServicio.
+- controller: Activities con eventos y navegación.
+- view: adaptadores, ViewHolder y mensajes.
+- res/layout: diseños XML con un atributo por línea.
 
-## Ejecutar
+## Ejecutar y probar
 
-Abrir en Android Studio, sincronizar Gradle y ejecutar app. Requiere Android 11 (API 30) o superior, SDK de compilación 37.0 y JDK 21 para Gradle.
+Abrir en Android Studio, sincronizar y ejecutar app. Requiere Android 11/API 30 o superior, SDK de compilación 37.0 y JDK 21 para Gradle.
 
-## Comprobar
+Comandos de comprobación:
 
-Enviar ambos formularios vacíos y comprobar los errores. Completar los campos y guardar. Abrir la lista, pulsar una mascota y regresar. Probar las tres opciones del menú de inicio.
+```text
+gradlew.bat assembleDebug lintDebug testDebugUnitTest
+gradlew.bat connectedDebugAndroidTest
+```
 
-## Evidencias
+Las pruebas instrumentadas necesitan un emulador conectado. Usan petcare_pruebas.db, separada de la base de la app. Resultados: 22 pruebas unitarias y 12 de integración correctas. La compilación y lint no tuvieron errores; lint conserva advertencias. Ver [pruebas documentadas](docs/PRUEBAS_HITO3.md).
 
-Las capturas se guardan en evidencias/capturas y la bitácora está en [BITACORA.md](BITACORA.md), con siete entradas. Cada entrada incluye fecha, avance, dificultad y solución.
+## Documentación y evidencias
 
-El historial conserva el contenido, los autores y las fechas del desarrollo. Se corrigieron cuatro mensajes antiguos para que usen los prefijos solicitados. Los cambios del código y de las evidencias están registrados por separado.
+- [Informe PDF del Hito 3](docs/Hito3_MontejoJohan.pdf).
+- [BITACORA.md](BITACORA.md): siete entradas anteriores y seis entradas reales de este avance (8 a 13).
+- [Alcance y requisitos](docs/ALCANCE_HITO3.md).
+- [Modelo de datos](docs/diagramas/modelo_datos.png).
+- [Arquitectura](docs/diagramas/arquitectura.png).
+- [Secuencia de guardado](docs/diagramas/secuencia_guardar.png).
+- [Pruebas y resultados](docs/PRUEBAS_HITO3.md).
+- [Guía para grabar el video](docs/GUION_VIDEO_HITO3.md).
+- [Tareas completadas y pendientes](https://github.com/JohanNestor13/PetCare/issues).
+- [Pull Requests](https://github.com/JohanNestor13/PetCare/pulls?q=is%3Apr).
+- [Versión hito-3 y APK de prueba](https://github.com/JohanNestor13/PetCare/releases/tag/hito-3).
 
-La versión final se publica en las ramas main y develop de GitHub. El estudiante confirmó que ya invitó al docente al repositorio privado. La grabación del video de uno a dos minutos y su entrega en Classroom quedan a cargo del estudiante.
+### Capturas actuales
 
-## Capturas actuales
+![Lista vacía](evidencias/hito3/capturas/01_lista_vacia.png)
+![Mascota creada](evidencias/hito3/capturas/03_crear_mascota.png)
+![Persistencia al reabrir](evidencias/hito3/capturas/04_persistencia_reabrir.png)
+![Mascota actualizada](evidencias/hito3/capturas/05_actualizar_mascota.png)
+![Recordatorio creado](evidencias/hito3/capturas/08_crear_recordatorio.png)
+![Borrado bloqueado](evidencias/hito3/capturas/09_regla_borrado_bloqueado.png)
+![Recordatorio actualizado](evidencias/hito3/capturas/10_actualizar_recordatorio.png)
+![Recordatorio eliminado](evidencias/hito3/capturas/11_eliminar_recordatorio.png)
+![Mascota eliminada](evidencias/hito3/capturas/12_eliminar_mascota.png)
 
-![Inicio](evidencias/capturas/01_inicio.png)
+Las copias .db y sus consultas JSON están en evidencias/hito3/datos. Son datos de prueba creados desde la interfaz, no listas insertadas al instalar el APK. Las capturas de evidencias/capturas corresponden al Hito 1 y se conservan como historial.
 
-![Registro](evidencias/capturas/02_registro.png)
+## Pendientes y límites
 
-![Recordatorio](evidencias/capturas/03_recordatorio.png)
+El video narrado de tres a cinco minutos todavía debe grabarlo el estudiante y adjuntarlo en el aula virtual. El informe lo indica expresamente; hay que agregar el enlace real cuando exista. También falta probar en un teléfono físico, API 30, orientación horizontal y accesibilidad.
 
-![Lista](evidencias/capturas/04_lista.png)
-
-![Detalle](evidencias/capturas/05_detalle.png)
-
-![Menú](evidencias/capturas/06_menu.png)
-
-Comprobado en el emulador Pixel 6 Pro (API 37): ambos formularios vacíos y válidos, listado con cinco mascotas, detalle de Boby, regreso y tres opciones del menú. La compilación y lint finalizaron sin errores. No se probó esta versión en API 30 ni en orientación horizontal.
-
-## Revisión de requisitos del Hito 1
-
-- R1: cinco Activities declaradas en AndroidManifest.xml, incluida la pantalla de inicio.
-- R2: dos formularios con EditText, Spinner, CheckBox y Button; etiquetas, hints y validación de campos vacíos. No guardan datos.
-- R3: RecyclerView con cinco mascotas de ejemplo, Adapter, ViewHolder y fila XML propia. Al pulsar una mascota se abre su detalle.
-- R4: botones e Intents explícitos, menú con tres destinos y envío del objeto Mascota con putExtra. Se comprobó el regreso a la pantalla anterior.
-- R5: paquetes model, view y controller. Los datos se definen en model y los diseños XML se ubican en res/layout, como requiere Android.
-- R6: textos de interfaz en strings.xml, mismo color de barra superior y nombres descriptivos de vistas.
-
-No se utiliza Room, SQLite, Firebase ni conexión a servicios web. Las capturas y la bitácora están incluidas en el proyecto. El video se entrega por separado en Classroom.
+La base disponible fue el Hito 1. No se dispone del enunciado ni de una entrega verificable del Hito 2. El alcance final completo debe confirmarse con el docente; no se certifica un 70 % global solo a partir de estas funciones. El estudiante confirmó que invitó al docente al repositorio privado. Las cuentas autorizadas podrán abrir sus enlaces.

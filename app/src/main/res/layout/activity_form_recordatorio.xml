@@ -81,12 +81,46 @@
                 android:minHeight="48dp"
                 android:text="@string/repetir" />
 
+            <CheckBox
+                android:id="@+id/cbCumplido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/cumplido" />
+
             <Button
                 android:id="@+id/btnGuardarRecordatorio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="@string/guardar" />
+
+            <Button
+                android:id="@+id/btnEliminarRecordatorio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/eliminar"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnCrearPrimeraMascota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/registro"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvEstadoFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:accessibilityLiveRegion="polite" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sin_notificaciones"
+                android:padding="8dp" />
 
         </LinearLayout>
 

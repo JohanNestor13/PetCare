@@ -1,0 +1,19 @@
+erDiagram
+    MASCOTAS ||--o{ RECORDATORIOS : tiene
+    MASCOTAS {
+        INTEGER id PK
+        TEXT nombre
+        TEXT nombre_clave UK
+        TEXT especie
+        TEXT raza
+        REAL peso
+        INTEGER vacunado
+    }
+    RECORDATORIOS {
+        INTEGER id PK
+        INTEGER mascota_id FK
+        TEXT descripcion
+        TEXT hora
+        INTEGER repetir
+        INTEGER cumplido
+    }

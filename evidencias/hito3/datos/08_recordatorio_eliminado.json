@@ -1,0 +1,15 @@
+{
+  "etapa": "08_recordatorio_eliminado",
+  "mascotas": [
+    {
+      "id": 1,
+      "nombre": "LunaH3 Editada",
+      "nombre_clave": "lunah3 editada",
+      "especie": "Perro",
+      "raza": "Mestizo",
+      "peso": 5.5,
+      "vacunado": 0
+    }
+  ],
+  "recordatorios": []
+}

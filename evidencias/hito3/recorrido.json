@@ -1,0 +1,186 @@
+{
+  "resultado": "correcto",
+  "operaciones": [
+    {
+      "etapa": "00_inicial",
+      "mascotas": [],
+      "recordatorios": []
+    },
+    {
+      "etapa": "01_mascota_creada",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3",
+          "nombre_clave": "lunah3",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 4.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": []
+    },
+    {
+      "etapa": "02_mascota_reabierta",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3",
+          "nombre_clave": "lunah3",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 4.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": []
+    },
+    {
+      "etapa": "03_mascota_actualizada",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3 Editada",
+          "nombre_clave": "lunah3 editada",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 5.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": []
+    },
+    {
+      "etapa": "04_duplicado_rechazado",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3 Editada",
+          "nombre_clave": "lunah3 editada",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 5.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": []
+    },
+    {
+      "etapa": "05_recordatorio_creado",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3 Editada",
+          "nombre_clave": "lunah3 editada",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 5.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": [
+        {
+          "id": 1,
+          "mascota_id": 1,
+          "descripcion": "ControlH3",
+          "hora": "08:30",
+          "repetir": 0,
+          "cumplido": 0
+        }
+      ]
+    },
+    {
+      "etapa": "06_borrado_bloqueado",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3 Editada",
+          "nombre_clave": "lunah3 editada",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 5.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": [
+        {
+          "id": 1,
+          "mascota_id": 1,
+          "descripcion": "ControlH3",
+          "hora": "08:30",
+          "repetir": 0,
+          "cumplido": 0
+        }
+      ]
+    },
+    {
+      "etapa": "07_recordatorio_actualizado",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3 Editada",
+          "nombre_clave": "lunah3 editada",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 5.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": [
+        {
+          "id": 1,
+          "mascota_id": 1,
+          "descripcion": "ControlH3",
+          "hora": "09:00",
+          "repetir": 0,
+          "cumplido": 1
+        }
+      ]
+    },
+    {
+      "etapa": "08_recordatorio_eliminado",
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "LunaH3 Editada",
+          "nombre_clave": "lunah3 editada",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 5.5,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": []
+    },
+    {
+      "etapa": "09_mascota_eliminada",
+      "mascotas": [],
+      "recordatorios": []
+    },
+    {
+      "etapa": "10_demostracion_final",
+      "mascotas": [
+        {
+          "id": 2,
+          "nombre": "MichiDemo",
+          "nombre_clave": "michidemo",
+          "especie": "Perro",
+          "raza": "Mestizo",
+          "peso": 4.0,
+          "vacunado": 0
+        }
+      ],
+      "recordatorios": [
+        {
+          "id": 2,
+          "mascota_id": 2,
+          "descripcion": "ConsultaDemo",
+          "hora": "10:00",
+          "repetir": 0,
+          "cumplido": 0
+        }
+      ]
+    }
+  ]
+}

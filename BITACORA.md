@@ -135,3 +135,105 @@ Se autorizó la cuenta personal y se configuró únicamente este proyecto para u
 Pendiente de entrega:
 
 - El estudiante debe grabar el video de uno a dos minutos y adjuntarlo en Classroom.
+
+
+Entrada 8 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se definieron dos entidades y la base SQLite petcare.db con operaciones CRUD.
+
+Qué dificultad apareció:
+
+El Hito 1 solo usaba cinco objetos estáticos y sus formularios no guardaban datos.
+
+Cómo se resolvió:
+
+Se creó BaseDatos con mascotas y recordatorios relacionados por clave foránea. No se insertan ejemplos al iniciar. Esta fase parte del Hito 1; no se dispone del enunciado ni de una entrega del Hito 2. Implementación realizada con apoyo de Codex.
+
+
+Entrada 9 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se separaron las reglas de negocio en negocio y se añadieron 22 pruebas unitarias de límites y casos inválidos.
+
+Qué dificultad apareció:
+
+Las validaciones del Hito 1 estaban dentro de las Activities y no había reglas para datos persistentes.
+
+Cómo se resolvió:
+
+ReglasNegocio valida nombre, especie, raza, peso, descripción y hora. PetCareServicio aplica nombre único, existencia de mascota y bloqueo de borrado con recordatorios pendientes. Los resultados se comunican con códigos, sin textos de interfaz en la capa de negocio.
+
+
+Entrada 10 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se conectaron el formulario, el listado y el detalle de mascotas al servicio de negocio y SQLite.
+
+Qué dificultad apareció:
+
+El registro anterior solo mostraba un mensaje y el detalle recibía una copia fija del objeto.
+
+Cómo se resolvió:
+
+Ahora se crea o edita según el ID, la lista se vuelve a consultar al regresar, el detalle lee datos actuales y el borrado pide confirmación. La lista incluye estados de carga, vacío y error con reintento. Los accesos de guardado y las consultas de lista se ejecutan fuera del hilo de interfaz.
+
+
+Entrada 11 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se implementó el CRUD completo de recordatorios, el estado pendiente/cumplido y el acceso desde inicio y menú.
+
+Qué dificultad apareció:
+
+El formulario anterior no tenía una lista para recuperar o modificar recordatorios y usaba mascotas fijas.
+
+Cómo se resolvió:
+
+El selector consulta mascotas persistidas. Si no hay mascotas muestra el motivo y permite registrar una. Los recordatorios se editan al pulsar una fila y se eliminan con confirmación. Se retiró RepositorioEjemplo. Las notificaciones quedan fuera de este avance y se informa de ello en pantalla.
+
+
+Entrada 12 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se ejecutaron 22 pruebas unitarias y 12 pruebas de integración SQLite, y se recorrió el CRUD desde las pantallas. Se extrajeron copias de petcare.db y capturas de la misma información.
+
+Qué dificultad apareció:
+
+El sistema del emulador mostró bloqueos durante la captura de evidencias. Además, la ejecución instrumentada retiró la app al finalizar.
+
+Cómo se resolvió:
+
+Se detuvo el proceso de compilación ya terminado, se reinició el emulador y se reinstaló el APK de prueba. El recorrido verificó crear, consultar, editar y eliminar ambas entidades, el cierre y reapertura y cuatro casos de reglas. Las bases extraídas se comprobaron con PRAGMA integrity_check. No se modificaron datos para fabricar las evidencias.
+
+
+Entrada 13 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se documentaron el alcance, el modelo de datos, los diagramas de arquitectura y secuencia, las pruebas y el informe PDF del Hito 3.
+
+Qué dificultad apareció:
+
+No se dispone del Hito 2 ni del alcance final completo. El documento exige evidencias que no deben confundirse con tareas todavía pendientes, especialmente el video y la prueba física.
+
+Cómo se resolvió:
+
+El informe declara la base real del Hito 1, las estimaciones de avance y las limitaciones. Se eligieron arquitectura y secuencia como evidencias complementarias. El video narrado de tres a cinco minutos queda pendiente del estudiante. Las seis entradas de este avance corresponden al trabajo real del 17/11/2026, no a sesiones inventadas del Hito 2.
