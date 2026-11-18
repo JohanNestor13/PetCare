@@ -1,0 +1,123 @@
+Bitácora de Desarrollo - Hito 1
+
+Estudiante: Johan Néstor Montejo Sánchez
+
+Proyecto: PetCare - Gestión Integral de Mascotas
+
+Curso: Desarrollo de Aplicaciones Móviles
+
+Institución: Universidad de Huánuco
+
+Entrada 1
+
+Fecha: 05/11/2026
+
+Qué se avanzó:
+
+Creación del proyecto base en Android Studio con plantilla Empty Views Activity.
+
+Configuración del repositorio Git local, vinculación remota con GitHub en modo privado e invitación al docente evaluador.
+
+Reestructuración del proyecto bajo el patrón arquitectónico MVC mediante los paquetes model, view y controller.
+
+Qué dificultad apareció:
+
+Al intentar ejecutar git add . desde la terminal integrada de PowerShell, se presentó el error fatal: not a git repository (or any of the parent directories): .git debido a que la consola apuntaba a la ruta del escritorio (C:\Users\PC-24\Desktop) y no al directorio del proyecto. Adicionalmente, se produjo un error de sintaxis al tipear involuntariamente gi add ..
+
+Cómo se resolvió:
+
+Se navegó a la carpeta raíz del proyecto ejecutando cd PetCare. Una vez ubicada la terminal en Desktop\PetCare, se inicializó el repositorio con git init y se ejecutó la sintaxis correcta git add . para indexar y subir el commit inicial a GitHub.
+
+Entrada 2
+
+Fecha: 05/11/2026
+
+Qué se avanzó:
+
+Implementación de la clase de datos Mascota con soporte para serialización (Serializable).
+
+Creación del repositorio en memoria RepositorioEjemplo con 5 registros estáticos de prueba (sin base de datos, cumpliendo los requisitos del Hito 1).
+
+Centralización de todos los textos de la interfaz en res/values/strings.xml y creación del menú de navegación en res/menu/menu_principal.xml.
+
+Qué dificultad apareció:
+
+En el editor visual de diseño de Android Studio, la pantalla renderizaba los nombres técnicos de los recursos (@string/titulo_inicio, @string/btn_ir_registro) en lugar del texto real en español, dificultando previsualizar el espaciado y tamaño real de los componentes.
+
+Cómo se resolvió:
+
+En la barra de herramientas del diseñador visual de Android Studio, se desplegó el menú de configuración de vista (ícono del ojo) y se desmarcó la opción Show Resource Names, permitiendo visualizar las cadenas reales asignadas.
+
+Entrada 3
+
+Fecha: 05/11/2026
+
+Qué se avanzó:
+
+Diseño de la pantalla principal (activity_main.xml) mediante tarjetas CardView para categorizar las funciones de la app (registro sanitario, expedientes y tratamientos).
+
+Creación de FormMascotaActivity con 4 controles de interfaz diferenciados (EditText, Spinner, CheckBox y Button).
+
+Programación de validaciones en FormMascotaActivity.kt para impedir el envío de formularios con campos en blanco.
+
+Qué dificultad apareció:
+
+La estructura inicial de la pantalla principal utilizaba botones simples centrados que ocupaban de forma desproporcionada la pantalla y no representaban una interfaz móvil adecuada para un sistema de gestión veterinaria.
+
+Cómo se resolvió:
+
+Se sustituyó la disposición básica por un contenedor ScrollView con tarjetas CardView individuales, asignando títulos de módulo, descripciones funcionales y estilos consistentes para cada acción del menú.
+
+Entrada 4
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Con apoyo de Codex se completaron las Activities y los recursos que faltaban para el Hito 1: formularios, listado, detalle y navegación con botones y menú. Se conectó la lista a las cinco mascotas estáticas de RepositorioEjemplo.
+
+Qué dificultad apareció:
+
+El listado hacía referencia a DatabaseHelper, que no existía y no correspondía al alcance del Hito 1. Faltaban diseños, textos y la pantalla de detalle. Las bibliotecas requerían SDK 37, pero el proyecto compilaba con 36.1. Un primer tema elegido para la barra superior no estaba disponible.
+
+Cómo se resolvió:
+
+Se eliminó la referencia a la base de datos y se usaron datos de ejemplo. Se completaron los archivos faltantes y se eligió un tema compatible. Se configuró el SDK 37.0 ya instalado, manteniendo el mínimo API 30 y el target API 36. La compilación, lint y las pruebas unitarias de plantilla pasaron en esa primera versión. Estas pruebas de plantilla no comprobaban los formularios y luego se retiraron con la limpieza del proyecto.
+
+Entrada 5
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Después de eliminarse las Activities y los modelos, se reconstruyó una versión más básica con apoyo de Codex. Quedaron cinco Activities, dos modelos y un Adapter. Los diseños usan LinearLayout, textos, campos y botones normales. El recordatorio contiene mascota, descripción, hora y una casilla de repetición.
+
+Qué dificultad apareció:
+
+El primer diseño era más elaborado de lo solicitado. Tras borrar archivos, los recursos y el adaptador quedaron separados del código de las pantallas. Además, la barra superior cubría contenido en la primera versión probada.
+
+Cómo se resolvió:
+
+Se rehízo el conjunto de pantallas con el mismo estilo básico. Se retiraron las tarjetas, BaseActivity y los recursos de plantilla que ya no se usaban. Cada pantalla utiliza una Toolbar y un contenedor con fitsSystemWindows. Los formularios validan campos vacíos y muestran una confirmación sin guardar datos ni programar alarmas. Se conservaron la configuración necesaria de Android y los archivos de Git.
+
+Entrada 6
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se comprobó la versión básica en el emulador Pixel 6 Pro API 37. Se obtuvieron seis capturas actuales y se incluyeron en README. Se formatearon los seis layouts, el menú y el Manifest con atributos en líneas separadas. Se contrastó el proyecto con las instrucciones del Hito 1 y se prepararon los commits del código y de las evidencias.
+
+Qué dificultad apareció:
+
+Los XML tenían los atributos juntos y eran difíciles de leer. Las capturas anteriores ya no correspondían al diseño básico. La bitácora tenía varias actualizaciones del día agrupadas en una sola entrada y su nombre no coincidía exactamente con BITACORA.md.
+
+Cómo se resolvió:
+
+Se separaron los atributos y se verificó que el formato no cambiara elementos ni valores. Se sustituyeron las capturas por imágenes reales del nuevo diseño. Se ordenaron las actualizaciones de hoy con fecha, avance, dificultad y solución, conservando las tres entradas originales. assembleDebug y lintDebug terminaron sin errores. En el emulador se comprobaron ambos formularios vacíos y válidos, las cinco mascotas, el detalle de Boby, el regreso y los tres destinos del menú. No se probó esta versión en API 30 ni en orientación horizontal.
+
+Pendientes de entrega:
+
+- Grabar el video de uno a dos minutos y adjuntarlo en Classroom.
+- Subir los commits actuales a GitHub y verificar el acceso del docente al repositorio privado.
+- Revisar con el docente los cuatro mensajes antiguos que no llevan feat:, fix:, style: o docs:. Se conserva su historial real, sin cambiar fechas ni inventar avances.
