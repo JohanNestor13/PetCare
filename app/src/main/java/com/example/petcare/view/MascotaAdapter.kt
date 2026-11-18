@@ -1,42 +1,41 @@
 package com.example.petcare.view
 
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.petcare.R
-import com.example.petcare.controller.DetalleMascotaActivity
 import com.example.petcare.model.Mascota
 
-class MascotaAdapter(private val lista: List<Mascota>) :
-    RecyclerView.Adapter<MascotaAdapter.ViewHolder>() {
+class MascotaAdapter(
+    private val mascotas: List<Mascota>,
+    private val alSeleccionar: (Mascota) -> Unit
+) : RecyclerView.Adapter<MascotaAdapter.ViewHolder>() {
 
-    class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
-        val tvNombre: TextView = v.findViewById(R.id.tvFilaNombre)
-        val tvDatos: TextView = v.findViewById(R.id.tvFilaDatos)
-        val tvEstado: TextView = v.findViewById(R.id.tvFilaEstado)
+    class ViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
+        val tvNombre: TextView = vista.findViewById(R.id.tvFilaNombre)
+        val tvDatos: TextView = vista.findViewById(R.id.tvFilaDatos)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.item_mascota, parent, false)
-        return ViewHolder(v)
+        val vista = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_mascota, parent, false)
+        return ViewHolder(vista)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val m = lista[position]
-        holder.tvNombre.text = m.nombre
-        holder.tvDatos.text = "${m.especie} (${m.raza}) - ${m.peso} kg"
-        holder.tvEstado.text = "${m.notas} | Ración: ${m.alimentacion}"
+        val mascota = mascotas[position]
+        val contexto = holder.itemView.context
+        holder.tvNombre.text = mascota.nombre
+        holder.tvDatos.text = contexto.getString(R.string.datos_fila, mascota.especie, mascota.raza)
 
         holder.itemView.setOnClickListener {
-            val ctx = holder.itemView.context
-            val i = Intent(ctx, DetalleMascotaActivity::class.java)
-            i.putExtra("MASCOTA_OBJ", m)
-            ctx.startActivity(i)
+            alSeleccionar(mascota)
         }
     }
 
-    override fun getItemCount(): Int = lista.size
+    override fun getItemCount(): Int {
+        return mascotas.size
+    }
 }

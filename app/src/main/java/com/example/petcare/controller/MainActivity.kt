@@ -1,11 +1,12 @@
 package com.example.petcare.controller
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import com.example.petcare.R
 
 class MainActivity : AppCompatActivity() {
@@ -13,44 +14,51 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
 
-        val btnIrRegistro = findViewById<Button>(R.id.btnIrRegistro)
-        val btnIrLista = findViewById<Button>(R.id.btnIrLista)
-        val btnIrRecordatorio = findViewById<Button>(R.id.btnIrRecordatorio)
+        val btnRegistro = findViewById<Button>(R.id.btnIrRegistro)
+        val btnLista = findViewById<Button>(R.id.btnIrLista)
+        val btnRecordatorio = findViewById<Button>(R.id.btnIrRecordatorio)
 
-        btnIrRegistro.setOnClickListener {
-            Toast.makeText(this, "Navegar a Registro", Toast.LENGTH_SHORT).show()
+        btnRegistro.setOnClickListener {
+            val intent = Intent(this, FormMascotaActivity::class.java)
+            startActivity(intent)
         }
 
-        btnIrLista.setOnClickListener {
-            Toast.makeText(this, "Navegar a Lista", Toast.LENGTH_SHORT).show()
+        btnLista.setOnClickListener {
+            val intent = Intent(this, ListaMascotasActivity::class.java)
+            startActivity(intent)
         }
 
-        btnIrRecordatorio.setOnClickListener {
-            Toast.makeText(this, "Navegar a Recordatorio", Toast.LENGTH_SHORT).show()
+        btnRecordatorio.setOnClickListener {
+            val intent = Intent(this, FormRecordatorioActivity::class.java)
+            startActivity(intent)
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_principal, menu)
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
+        when (item.itemId) {
             R.id.opcion_registro -> {
-                Toast.makeText(this, "Opción Registro seleccionada", Toast.LENGTH_SHORT).show()
-                true
+                val intent = Intent(this, FormMascotaActivity::class.java)
+                startActivity(intent)
+                return true
             }
             R.id.opcion_lista -> {
-                Toast.makeText(this, "Opción Lista seleccionada", Toast.LENGTH_SHORT).show()
-                true
+                val intent = Intent(this, ListaMascotasActivity::class.java)
+                startActivity(intent)
+                return true
             }
             R.id.opcion_recordatorio -> {
-                Toast.makeText(this, "Opción Recordatorio seleccionada", Toast.LENGTH_SHORT).show()
-                true
+                val intent = Intent(this, FormRecordatorioActivity::class.java)
+                startActivity(intent)
+                return true
             }
-            else -> super.onOptionsItemSelected(item)
         }
+        return super.onOptionsItemSelected(item)
     }
 }
