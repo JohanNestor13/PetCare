@@ -135,3 +135,20 @@ Se autorizó la cuenta personal y se configuró únicamente este proyecto para u
 Pendiente de entrega:
 
 - El estudiante debe grabar el video de uno a dos minutos y adjuntarlo en Classroom.
+
+
+Entrada 8 - Hito 3
+
+Fecha: 17/11/2026
+
+Qué se avanzó:
+
+Se definieron dos entidades y la base SQLite petcare.db con operaciones CRUD.
+
+Qué dificultad apareció:
+
+El Hito 1 solo usaba cinco objetos estáticos y sus formularios no guardaban datos.
+
+Cómo se resolvió:
+
+Se creó BaseDatos con mascotas y recordatorios relacionados por clave foránea. No se insertan ejemplos al iniciar. Esta fase parte del Hito 1; no se dispone del enunciado ni de una entrega del Hito 2. Implementación realizada con apoyo de Codex.
