@@ -237,3 +237,20 @@ No se dispone del Hito 2 ni del alcance final completo. El documento exige evide
 Cómo se resolvió:
 
 El informe declara la base real del Hito 1, las estimaciones de avance y las limitaciones. Se eligieron arquitectura y secuencia como evidencias complementarias. El video narrado de tres a cinco minutos queda pendiente del estudiante. Las seis entradas de este avance corresponden al trabajo real del 17/11/2026, no a sesiones inventadas del Hito 2.
+
+
+Entrada 14 - Revisión del informe
+
+Fecha: 19/11/2026
+
+Qué se avanzó:
+
+Se simplificó la redacción del informe del Hito 3 y se organizó en once páginas, conservando las secciones y evidencias disponibles.
+
+Qué dificultad apareció:
+
+La versión anterior tenía explicaciones más extensas de lo solicitado. Había que reducir el texto sin quitar capturas del CRUD, las consultas SQLite ni los diagramas.
+
+Cómo se resolvió:
+
+Se dejaron párrafos cortos y pies de figura. Se conservaron el modelo de datos, las operaciones CRUD, las reglas, los resultados de pruebas, las seis entradas del desarrollo y los dos diagramas complementarios. Se añadió un extracto real de la bitácora. El video sigue marcado como pendiente, sin afirmar que ya se realizó. La revisión se hizo con apoyo de Codex y no cambió el código de la app.

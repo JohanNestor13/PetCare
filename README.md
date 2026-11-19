@@ -52,7 +52,7 @@ Las pruebas instrumentadas necesitan un emulador conectado. Usan petcare_pruebas
 ## Documentación y evidencias
 
 - [Informe PDF del Hito 3](docs/Hito3_MontejoJohan.pdf).
-- [BITACORA.md](BITACORA.md): siete entradas anteriores y seis entradas reales de este avance (8 a 13).
+- [BITACORA.md](BITACORA.md): siete entradas anteriores, seis entradas del desarrollo (8 a 13) y la revisión del informe del 19/11/2026 (entrada 14).
 - [Alcance y requisitos](docs/ALCANCE_HITO3.md).
 - [Modelo de datos](docs/diagramas/modelo_datos.png).
 - [Arquitectura](docs/diagramas/arquitectura.png).
@@ -82,3 +82,5 @@ Las copias .db y sus consultas JSON están en evidencias/hito3/datos. Son datos 
 El video narrado de tres a cinco minutos todavía debe grabarlo el estudiante y adjuntarlo en el aula virtual. El informe lo indica expresamente; hay que agregar el enlace real cuando exista. También falta probar en un teléfono físico, API 30, orientación horizontal y accesibilidad.
 
 La base disponible fue el Hito 1. No se dispone del enunciado ni de una entrega verificable del Hito 2. El alcance final completo debe confirmarse con el docente; no se certifica un 70 % global solo a partir de estas funciones. El estudiante confirmó que invitó al docente al repositorio privado. Las cuentas autorizadas podrán abrir sus enlaces.
+
+Informe revisado el 19/11/2026: once páginas con explicaciones más cortas y las evidencias del avance. El video obligatorio continúa pendiente.
