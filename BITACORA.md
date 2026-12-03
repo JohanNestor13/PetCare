@@ -254,3 +254,12 @@ La versión anterior tenía explicaciones más extensas de lo solicitado. Había
 Cómo se resolvió:
 
 Se dejaron párrafos cortos y pies de figura. Se conservaron el modelo de datos, las operaciones CRUD, las reglas, los resultados de pruebas, las seis entradas del desarrollo y los dos diagramas complementarios. Se añadió un extracto real de la bitácora. El video sigue marcado como pendiente, sin afirmar que ya se realizó. La revisión se hizo con apoyo de Codex y no cambió el código de la app.
+
+
+## Revisión final del 03/12/2026
+
+Con apoyo de Codex se completaron los avisos locales manteniendo formularios y diseño básicos. Se agregó el permiso de notificaciones, la programación por hora, la repetición diaria, la cancelación y el receptor de reinicio. SQLite pasa a versión 2 sin borrar los datos anteriores; los scripts están en base_de_datos.
+
+La principal dificultad fue evitar avisos duplicados y conservar la información del Hito 3. Se agregó ultima_notificacion y se verificó la migración con registros existentes. Pasaron 28 pruebas JVM y 23 de Android; también la compilación y lint, con advertencias de lint pendientes. Las capturas de interfaz se hicieron en una copia temporal del emulador. Un mensaje del lanzador de Android afectó una captura y se repitió.
+
+Se prepararon los tres Word del Hito Final con diagramas PlantUML y evidencia real. El video con la explicación del estudiante y el permiso para hacer público el repositorio siguen pendientes. No se han cambiado fechas de commits para aparentar trabajo en tres días. Falta verificar en un teléfono físico y otras versiones de Android.

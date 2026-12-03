@@ -1,86 +1,51 @@
-# PetCare - Hito 3
+# PetCare
 
-Aplicación Android en Kotlin con diseño básico para gestionar mascotas y recordatorios. Los datos se guardan en SQLite y permanecen al cerrar y volver a abrir la app.
+Aplicación Android en Kotlin para registrar mascotas y sus recordatorios. Usa SQLite local y una interfaz básica con formularios, botones y listas.
 
-## Qué funciona
+## Funciones
 
 - Registrar, consultar, editar y eliminar mascotas.
-- Registrar, consultar, editar y eliminar recordatorios relacionados con una mascota.
-- Guardar hora, repetición y estado pendiente o cumplido.
-- Validar datos antes de escribir y explicar los errores.
-- Mostrar carga, lista vacía y error con reintento.
+- Registrar, consultar, editar, cumplir y eliminar recordatorios.
+- Validar nombre único, peso, mascota asociada y hora HH:mm.
+- Impedir borrar una mascota con recordatorios pendientes.
+- Mostrar avisos locales con permiso de Android; repetirlos cada día si se elige esa opción.
+- Cancelar avisos al cumplir o eliminar y recuperar la programación al abrir la app y mediante el receptor de reinicio.
 
-## Cómo usar
+Los avisos son inexactos: Android puede retrasarlos por batería. Si la hora ya pasó, se usa el día siguiente. Un aviso no marca el recordatorio como cumplido. Tras una detención forzada desde Ajustes hay que abrir la app nuevamente.
 
-1. Registrar una mascota desde inicio o desde la lista.
-2. Abrir su fila para consultar el detalle, editar o eliminar con confirmación.
-3. Registrar un recordatorio eligiendo una mascota existente.
-4. Abrir la lista de recordatorios: pulsar una fila para editar; el formulario permite eliminar. Mantener pulsada la fila también permite eliminar.
-5. Cerrar y volver a abrir la app: los datos siguen guardados.
+## Ejecutar
 
-Las horas y la opción de repetición se conservan, pero esta versión todavía no envía notificaciones.
+Abrir PetCare en Android Studio, sincronizar y ejecutar app en Android API 30 o superior. Requiere SDK 37.0. El proyecto usa Gradle 9.5, AGP 9.3.3 y JVM 21 para Gradle. Versión de la app: 1.0, código 2.
 
-## Reglas principales
-
-- Nombre de mascota único, de 2 a 50 caracteres, sin distinguir mayúsculas ni espacios externos.
-- Peso finito, mayor que cero y máximo 200 kg.
-- Especie de la lista y raza de 2 a 60 caracteres.
-- Recordatorio con mascota existente, descripción de 3 a 120 caracteres y hora HH:mm válida.
-- No se elimina una mascota con recordatorios pendientes. Si solo tiene cumplidos, la confirmación elimina también esos recordatorios.
-
-## Organización
-
-- model: entidades y BaseDatos (SQLiteOpenHelper).
-- negocio: ReglasNegocio y PetCareServicio.
-- controller: Activities con eventos y navegación.
-- view: adaptadores, ViewHolder y mensajes.
-- res/layout: diseños XML con un atributo por línea.
-
-## Ejecutar y probar
-
-Abrir en Android Studio, sincronizar y ejecutar app. Requiere Android 11/API 30 o superior, SDK de compilación 37.0 y JDK 21 para Gradle.
-
-Comandos de comprobación:
+La base se crea automáticamente desde base_de_datos/01_estructura.sql. La actualización desde versión 1 conserva los registros y agrega el control de envío con 03_migracion_v1_v2.sql. Los datos de 02_datos_prueba.sql son opcionales para una copia de prueba; no se insertan al instalar.
 
 ```text
 gradlew.bat assembleDebug lintDebug testDebugUnitTest
 gradlew.bat connectedDebugAndroidTest
 ```
 
-Las pruebas instrumentadas necesitan un emulador conectado. Usan petcare_pruebas.db, separada de la base de la app. Resultados: 22 pruebas unitarias y 12 de integración correctas. La compilación y lint no tuvieron errores; lint conserva advertencias. Ver [pruebas documentadas](docs/PRUEBAS_HITO3.md).
+Resultado del 03/12/2026: 28 pruebas JVM y 23 instrumentadas correctas, sin fallos. Compilación y lint sin errores; lint conserva advertencias. Emulador Pixel 6 Pro con API 37. No se certifica una prueba en teléfono físico ni toda la gama de versiones Android.
 
-## Documentación y evidencias
+## Organización
 
-- [Informe PDF del Hito 3](docs/Hito3_MontejoJohan.pdf).
-- [BITACORA.md](BITACORA.md): siete entradas anteriores, seis entradas del desarrollo (8 a 13) y la revisión del informe del 19/11/2026 (entrada 14).
-- [Alcance y requisitos](docs/ALCANCE_HITO3.md).
-- [Modelo de datos](docs/diagramas/modelo_datos.png).
-- [Arquitectura](docs/diagramas/arquitectura.png).
-- [Secuencia de guardado](docs/diagramas/secuencia_guardar.png).
-- [Pruebas y resultados](docs/PRUEBAS_HITO3.md).
-- [Guía para grabar el video](docs/GUION_VIDEO_HITO3.md).
-- [Tareas completadas y pendientes](https://github.com/JohanNestor13/PetCare/issues).
-- [Pull Requests](https://github.com/JohanNestor13/PetCare/pulls?q=is%3Apr).
-- [Versión hito-3 y APK de prueba](https://github.com/JohanNestor13/PetCare/releases/tag/hito-3).
+- controller: Activities y navegación.
+- view y res/layout: adaptadores, mensajes y pantallas XML.
+- model: entidades y BaseDatos.
+- negocio: reglas, servicio y cálculo de horarios.
+- avisos: programación, receptores y notificaciones Android.
+- base_de_datos: scripts reales de SQLite.
+- documentacion: los tres Word del Hito Final, diagramas y evidencias.
 
-### Capturas actuales
+## Documentos del Hito Final
 
-![Lista vacía](evidencias/hito3/capturas/01_lista_vacia.png)
-![Mascota creada](evidencias/hito3/capturas/03_crear_mascota.png)
-![Persistencia al reabrir](evidencias/hito3/capturas/04_persistencia_reabrir.png)
-![Mascota actualizada](evidencias/hito3/capturas/05_actualizar_mascota.png)
-![Recordatorio creado](evidencias/hito3/capturas/08_crear_recordatorio.png)
-![Borrado bloqueado](evidencias/hito3/capturas/09_regla_borrado_bloqueado.png)
-![Recordatorio actualizado](evidencias/hito3/capturas/10_actualizar_recordatorio.png)
-![Recordatorio eliminado](evidencias/hito3/capturas/11_eliminar_recordatorio.png)
-![Mascota eliminada](evidencias/hito3/capturas/12_eliminar_mascota.png)
+- [Análisis y diseño](documentacion/AnalisisDiseno_PetCare.docx).
+- [Desarrollo y pruebas](documentacion/InformeDesarrolloPruebas_PetCare.docx).
+- [Instalación y uso](documentacion/ManualInstalacionUso_PetCare.docx).
 
-Las copias .db y sus consultas JSON están en evidencias/hito3/datos. Son datos de prueba creados desde la interfaz, no listas insertadas al instalar el APK. Las capturas de evidencias/capturas corresponden al Hito 1 y se conservan como historial.
+Los documentos del Hito 1 y Hito 3 se conservan en sus rutas originales como historial. Las evidencias finales nuevas están en documentacion/evidencias. Las copias SQLite contienen datos ficticios ingresados en el emulador temporal.
 
-## Pendientes y límites
+## Entrega pendiente del propietario
 
-El video narrado de tres a cinco minutos todavía debe grabarlo el estudiante y adjuntarlo en el aula virtual. El informe lo indica expresamente; hay que agregar el enlace real cuando exista. También falta probar en un teléfono físico, API 30, orientación horizontal y accesibilidad.
+Grabar el video con voz propia, máximo 20 minutos; comprobar acceso sin iniciar sesión y añadir el enlace a las tres portadas. El PDF exige repositorio público: continúa privado hasta que su propietario autorice el cambio. Los commits de esta sesión tienen fecha real; no acreditan por sí solos la distribución en tres días que exige el Hito Final.
 
-La base disponible fue el Hito 1. No se dispone del enunciado ni de una entrega verificable del Hito 2. El alcance final completo debe confirmarse con el docente; no se certifica un 70 % global solo a partir de estas funciones. El estudiante confirmó que invitó al docente al repositorio privado. Las cuentas autorizadas podrán abrir sus enlaces.
-
-Informe revisado el 19/11/2026: once páginas con explicaciones más cortas y las evidencias del avance. El video obligatorio continúa pendiente.
+La base de partida fue el Hito 1 y el trabajo del Hito 3; no se dispone del enunciado del Hito 2. La bitácora registra el apoyo de Codex. El estudiante debe revisar el código y poder explicar sus decisiones en la sustentación.
