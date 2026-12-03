@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+class SQLiteOpenHelper <<Android>>
+class BaseDatos {
+  - contexto: Context
+  + onConfigure(db): Unit
+  + onCreate(db): Unit
+  + onUpgrade(db, oldVersion, newVersion): Unit
+  - ejecutarScript(db, archivo): Unit
+  - leerMascota(cursor): Mascota
+  - leerRecordatorio(cursor): Recordatorio
+  + listarMascotas(): ArrayList<Mascota>
+  + buscarMascota(id: Long): Mascota?
+  + nombreOcupado(nombre, idActual): Boolean
+  + guardarMascota(mascota): Boolean
+  + contarPendientes(id): Int
+  + eliminarMascota(id): Int
+  + listarRecordatorios(): ArrayList<Recordatorio>
+  + buscarRecordatorio(id): Recordatorio?
+  + guardarRecordatorio(recordatorio): Boolean
+  + eliminarRecordatorio(id): Boolean
+  + registrarEnvio(id, ahora, inicioDia): Boolean
+}
+SQLiteOpenHelper <|-- BaseDatos
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+left to right direction
+actor "Cuidador de mascotas" as U
+actor "Sistema Android" as A
+rectangle PetCare {
+  usecase "CU01 Registrar mascota" as C1
+  usecase "CU02 Consultar mascotas" as C2
+  usecase "CU03 Editar mascota" as C3
+  usecase "CU04 Eliminar mascota" as C4
+  usecase "CU05 Guardar recordatorio" as C5
+  usecase "CU06 Marcar cumplido" as C6
+  usecase "CU07 Eliminar recordatorio" as C7
+  usecase "CU08 Recibir aviso" as C8
+  usecase "Gestionar permiso de avisos" as P
+}
+U --> C1
+U --> C2
+U --> C3
+U --> C4
+U --> C5
+U --> C6
+U --> C7
+U --> P
+A --> C8
+U --> C8
+
+@enduml

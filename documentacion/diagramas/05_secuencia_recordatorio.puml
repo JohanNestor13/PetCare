@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+participant "Vista XML" as V
+participant "FormRecordatorioActivity" as C
+participant "PetCareServicio" as S
+participant "ReglasNegocio" as R
+participant "BaseDatos" as D
+participant "ProgramadorRecordatorios" as P
+V -> C : btnGuardarRecordatorio
+C -> S : guardarRecordatorio()
+S -> R : validarRecordatorio()
+R --> S : Resultado
+alt datos inválidos
+  S --> C : error
+  C -> V : mostrar mensaje
+else datos válidos
+  S -> D : buscarMascota()
+  D --> S : mascota existente
+  S -> D : guardarRecordatorio()
+  D --> S : registro guardado
+  S -> P : reprogramarTodo()
+  P -> D : listarRecordatorios()
+  D --> P : datos con ID
+  loop recordatorios
+    P -> P : programar()
+  end
+  S --> C : OK
+  C -> V : confirmar y volver
+end
+
+@enduml

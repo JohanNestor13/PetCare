@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+start
+:Elegir mascota e ingresar
+descripción y hora;
+:Pulsar Guardar;
+:Validar datos en negocio;
+if (¿Datos válidos?) then (sí)
+  :Comprobar mascota en SQLite;
+  if (¿Mascota existente?) then (sí)
+    :Crear o actualizar recordatorio;
+    if (¿Se guardó?) then (sí)
+      :Cancelar programación anterior;
+      if (¿Pendiente y habilitado para otro envío?) then (sí)
+        :Programar próximo aviso;
+      else (no)
+        :Mantener sin aviso programado;
+      endif
+      :Mostrar confirmación;
+    else (no)
+      :Mostrar error de datos;
+    endif
+  else (no)
+    :Pedir registrar o elegir otra mascota;
+  endif
+else (no)
+  :Mostrar motivo y permitir corregir;
+endif
+stop
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+start
+:Abrir detalle y pulsar Eliminar;
+:Solicitar confirmación;
+if (¿Usuario confirma?) then (sí)
+  :Consultar recordatorios pendientes;
+  if (¿Hay pendientes?) then (sí)
+    :Explicar que debe completarlos
+o eliminarlos primero;
+  else (no)
+    :Iniciar transacción SQLite;
+    :Volver a verificar pendientes;
+    if (¿Todavía no hay pendientes?) then (sí)
+      :Eliminar mascota y sus
+recordatorios cumplidos;
+      :Confirmar transacción;
+      :Regresar a la lista;
+    else (no)
+      :Cancelar transacción y explicar bloqueo;
+    endif
+  endif
+else (no)
+  :Conservar los datos;
+endif
+stop
+
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+entity mascotas {
+  * id : INTEGER <<PK>>
+  --
+  * nombre : TEXT
+  * nombre_clave : TEXT <<UNIQUE>>
+  * especie : TEXT
+  * raza : TEXT
+  * peso : REAL
+  * vacunado : INTEGER
+}
+entity recordatorios {
+  * id : INTEGER <<PK>>
+  --
+  * mascota_id : INTEGER <<FK>>
+  * descripcion : TEXT
+  * hora : TEXT
+  * repetir : INTEGER
+  * cumplido : INTEGER
+  * ultima_notificacion : INTEGER
+}
+mascotas ||--o{ recordatorios : tiene
+note bottom of recordatorios
+Clave foránea activa.
+ON DELETE CASCADE cuando la regla
+permite eliminar la mascota.
+end note
+
+@enduml
