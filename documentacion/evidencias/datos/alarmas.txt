@@ -1,0 +1,53 @@
+Fragmentos de dumpsys alarm correspondientes a PetCare. Emulador de prueba.
+
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #14: Alarm{65a9e01 type 0 origWhen 1796292000000 whenElapsed 10673986 com.example.petcare}
+      tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver
+      type=RTC_WAKEUP origWhen=2026-12-03 10:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+2h35m6s50ms app_standby=-8s822ms device_idle=-- battery_saver=-8s822ms
+      whenElapsed=+2h35m6s50ms maxWhenElapsed=+3h35m6s50ms
+      operation=PendingIntent{67fc4a6: PendingIntentRecord{b57ee7 com.example.petcare broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #15: Alarm{79b9a94 type 3 origWhen 14452368 whenElapsed 14452368 android}
+      tag=*alarm*:PowerStats
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s50ms app_standby=-9s192ms device_idle=-- battery_saver=-9s192ms
+      #2: Reason=pi_cancelled elapsed=-10s460ms rtc=2026-12-03 07:24:43.490
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s51ms app_standby=-15s588ms device_idle=-- battery_saver=-10s499ms
+      #3: Reason=alarm_cancelled elapsed=-15s590ms rtc=2026-12-03 07:24:38.360
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s51ms app_standby=-15s696ms device_idle=-- battery_saver=-15s696ms
+      #4: Reason=pi_cancelled elapsed=-17s325ms rtc=2026-12-03 07:24:36.624
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s50ms app_standby=-31s457ms device_idle=-- battery_saver=-17s508ms
+      #5: Reason=alarm_cancelled elapsed=-31s462ms rtc=2026-12-03 07:24:22.488
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s50ms app_standby=-31s808ms device_idle=-- battery_saver=-31s808ms
+      #6: Reason=pi_cancelled elapsed=-33s433ms rtc=2026-12-03 07:24:20.517
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s50ms app_standby=-34s913ms device_idle=-- battery_saver=-33s468ms
+      #7: Reason=alarm_cancelled elapsed=-34s916ms rtc=2026-12-03 07:24:19.034
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+2h35m6s50ms app_standby=-35s206ms device_idle=-- battery_saver=-35s206ms
+      #8: Reason=alarm_cancelled elapsed=-2m58s961ms rtc=2026-12-03 07:21:54.989
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+1h5m6s50ms app_standby=-3m30s940ms device_idle=-- battery_saver=-3m30s940ms
+      #9: Reason=alarm_cancelled elapsed=-3m30s941ms rtc=2026-12-03 07:21:23.009
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+1h5m6s50ms app_standby=-3m31s230ms device_idle=-- battery_saver=-3m31s230ms
+      #10: Reason=pi_cancelled elapsed=-3m33s202ms rtc=2026-12-03 07:21:20.748
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.example.petcare/.avisos.RecordatorioReceiver 
+          policyWhenElapsed: requester=+1h5m6s50ms app_standby=-4m2s319ms device_idle=-- battery_saver=-3m33s238ms
+  
+  Recent problems:
