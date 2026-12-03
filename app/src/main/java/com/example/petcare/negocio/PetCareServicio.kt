@@ -1,6 +1,8 @@
 package com.example.petcare.negocio
 
 import android.content.Context
+import com.example.petcare.avisos.ProgramadorRecordatorios
+import android.util.Log
 import android.database.sqlite.SQLiteConstraintException
 import android.database.sqlite.SQLiteException
 import com.example.petcare.model.BaseDatos
@@ -65,9 +67,10 @@ class PetCareServicio(context: Context, private val nombreBase: String = "petcar
         try {
             BaseDatos(contexto, nombreBase).use { bd ->
                 if (bd.buscarMascota(recordatorio.mascotaId) == null) return Resultado.MASCOTA_REQUERIDA
-                if (!bd.guardarRecordatorio(recordatorio)) return Resultado.NO_ENCONTRADO
-                return Resultado.OK
+                if (!bd.guardarRecordatorio(recordatorio.copy(ultimaNotificacion = 0))) return Resultado.NO_ENCONTRADO
             }
+            actualizarAvisos()
+            return Resultado.OK
         } catch (error: SQLiteException) {
             return Resultado.ERROR_BD
         }
@@ -76,11 +79,21 @@ class PetCareServicio(context: Context, private val nombreBase: String = "petcar
     fun eliminarRecordatorio(id: Long): Resultado {
         try {
             BaseDatos(contexto, nombreBase).use { bd ->
-                if (bd.eliminarRecordatorio(id)) return Resultado.OK
+                if (bd.eliminarRecordatorio(id)) {
+                    if (nombreBase == "petcare.db") ProgramadorRecordatorios(contexto).cancelar(id)
+                    return Resultado.OK
+                }
                 return Resultado.NO_ENCONTRADO
             }
         } catch (error: SQLiteException) {
             return Resultado.ERROR_BD
         }
     }
+
+    private fun actualizarAvisos() {
+        if (nombreBase != "petcare.db") return
+        try { ProgramadorRecordatorios(contexto).reprogramarTodo() }
+        catch (error: Exception) { Log.e("PetCare", "Datos guardados; no se pudieron programar los avisos", error) }
+    }
+
 }
