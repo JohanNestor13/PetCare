@@ -1,0 +1,15 @@
+{
+  "etapa": "01_mascota_creada",
+  "mascotas": [
+    {
+      "id": 1,
+      "nombre": "LunaFinal",
+      "nombre_clave": "lunafinal",
+      "especie": "Perro",
+      "raza": "Mestizo",
+      "peso": 4.5,
+      "vacunado": 0
+    }
+  ],
+  "recordatorios": []
+}

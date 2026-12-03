@@ -1,0 +1,25 @@
+{
+  "etapa": "10_demostracion_final",
+  "mascotas": [
+    {
+      "id": 2,
+      "nombre": "MichiDemo",
+      "nombre_clave": "michidemo",
+      "especie": "Perro",
+      "raza": "Mestizo",
+      "peso": 4.0,
+      "vacunado": 0
+    }
+  ],
+  "recordatorios": [
+    {
+      "id": 2,
+      "mascota_id": 2,
+      "descripcion": "ConsultaDemo",
+      "hora": "10:00",
+      "repetir": 0,
+      "cumplido": 0,
+      "ultima_notificacion": 0
+    }
+  ]
+}

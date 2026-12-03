@@ -1,0 +1,25 @@
+{
+  "etapa": "07_recordatorio_actualizado",
+  "mascotas": [
+    {
+      "id": 1,
+      "nombre": "LunaFinal Editada",
+      "nombre_clave": "lunafinal editada",
+      "especie": "Perro",
+      "raza": "Mestizo",
+      "peso": 5.5,
+      "vacunado": 0
+    }
+  ],
+  "recordatorios": [
+    {
+      "id": 1,
+      "mascota_id": 1,
+      "descripcion": "ControlFinal",
+      "hora": "09:00",
+      "repetir": 0,
+      "cumplido": 1,
+      "ultima_notificacion": 0
+    }
+  ]
+}
