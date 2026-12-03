@@ -7,5 +7,6 @@ data class Recordatorio(
     val repetir: Boolean,
     val cumplido: Boolean,
     val id: Long = 0,
-    val nombreMascota: String = ""
+    val nombreMascota: String = "",
+    val ultimaNotificacion: Long = 0
 )

@@ -1,3 +1,6 @@
 <resources>
-    <style name="Theme.PetCare" parent="Theme.AppCompat.Light.NoActionBar" />
+    <style name="Theme.PetCare" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 </resources>

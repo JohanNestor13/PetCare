@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import java.util.Locale
 
-class BaseDatos(context: Context, nombreBase: String = "petcare.db") : SQLiteOpenHelper(context, nombreBase, null, 1) {
+class BaseDatos(private val contexto: Context, nombreBase: String = "petcare.db") : SQLiteOpenHelper(contexto, nombreBase, null, 2) {
 
     override fun onConfigure(db: SQLiteDatabase) {
         super.onConfigure(db)
@@ -15,33 +15,18 @@ class BaseDatos(context: Context, nombreBase: String = "petcare.db") : SQLiteOpe
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        db.execSQL("""
-            CREATE TABLE mascotas (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nombre TEXT NOT NULL,
-                nombre_clave TEXT NOT NULL UNIQUE,
-                especie TEXT NOT NULL,
-                raza TEXT NOT NULL,
-                peso REAL NOT NULL CHECK(peso > 0 AND peso <= 200),
-                vacunado INTEGER NOT NULL CHECK(vacunado IN (0, 1))
-            )
-        """.trimIndent())
-        db.execSQL("""
-            CREATE TABLE recordatorios (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                mascota_id INTEGER NOT NULL,
-                descripcion TEXT NOT NULL,
-                hora TEXT NOT NULL,
-                repetir INTEGER NOT NULL CHECK(repetir IN (0, 1)),
-                cumplido INTEGER NOT NULL CHECK(cumplido IN (0, 1)),
-                FOREIGN KEY(mascota_id) REFERENCES mascotas(id) ON DELETE CASCADE
-            )
-        """.trimIndent())
-        db.execSQL("CREATE INDEX indice_recordatorio_mascota ON recordatorios(mascota_id)")
+        ejecutarScript(db, "01_estructura.sql")
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) ejecutarScript(db, "03_migracion_v1_v2.sql")
+    }
 
+    private fun ejecutarScript(db: SQLiteDatabase, archivo: String) {
+        val texto = contexto.assets.open(archivo).bufferedReader().use { it.readText() }
+        for (instruccion in texto.split(";")) {
+            if (instruccion.isNotBlank()) db.execSQL(instruccion.trim())
+        }
     }
 
     private fun leerMascota(cursor: Cursor): Mascota {
@@ -126,7 +111,8 @@ class BaseDatos(context: Context, nombreBase: String = "petcare.db") : SQLiteOpe
             cursor.getInt(cursor.getColumnIndexOrThrow("repetir")) == 1,
             cursor.getInt(cursor.getColumnIndexOrThrow("cumplido")) == 1,
             cursor.getLong(cursor.getColumnIndexOrThrow("id")),
-            cursor.getString(cursor.getColumnIndexOrThrow("nombre_mascota"))
+            cursor.getString(cursor.getColumnIndexOrThrow("nombre_mascota")),
+            cursor.getLong(cursor.getColumnIndexOrThrow("ultima_notificacion"))
         )
     }
 
@@ -159,6 +145,7 @@ class BaseDatos(context: Context, nombreBase: String = "petcare.db") : SQLiteOpe
         valores.put("hora", recordatorio.hora.trim())
         valores.put("repetir", recordatorio.repetir)
         valores.put("cumplido", recordatorio.cumplido)
+        valores.put("ultima_notificacion", recordatorio.ultimaNotificacion)
         if (recordatorio.id == 0L) {
             return writableDatabase.insertOrThrow("recordatorios", null, valores) > 0
         }
@@ -168,4 +155,13 @@ class BaseDatos(context: Context, nombreBase: String = "petcare.db") : SQLiteOpe
     fun eliminarRecordatorio(id: Long): Boolean {
         return writableDatabase.delete("recordatorios", "id = ?", arrayOf(id.toString())) == 1
     }
+
+    fun registrarEnvio(id: Long, ahora: Long, inicioDia: Long): Boolean {
+        val valores = ContentValues()
+        valores.put("ultima_notificacion", ahora)
+        return writableDatabase.update("recordatorios", valores,
+            "id = ? AND cumplido = 0 AND ((repetir = 0 AND ultima_notificacion = 0) OR (repetir = 1 AND ultima_notificacion < ?))",
+            arrayOf(id.toString(), inicioDia.toString())) == 1
+    }
+
 }

@@ -24,7 +24,7 @@
     <string name="hint_descripcion">Ejemplo: Vacuna anual</string>
     <string name="hora">Hora</string>
     <string name="hint_hora">Ejemplo: 08:30</string>
-    <string name="repetir">Repetir recordatorio</string>
+    <string name="repetir">Repetir cada día</string>
     <string name="datos_fila">%1$s - %2$s</string>
     <string name="nombre_detalle">Nombre: %1$s</string>
     <string name="especie_detalle">Especie: %1$s</string>
@@ -69,8 +69,13 @@
     <string name="estado_cumplido">Cumplido</string>
     <string name="recordatorio_fila">%1$s · %2$s · %3$s</string>
     <string name="instruccion_recordatorios">Pulsa un recordatorio para editarlo. Mantén pulsado para eliminarlo.</string>
-    <string name="sin_notificaciones">Los recordatorios se guardan en este dispositivo. Esta versión no envía notificaciones.</string>
+    <string name="sin_notificaciones">Recibirás un aviso a partir de la hora elegida. Si la hora ya pasó, se programa para mañana. Android puede retrasarlo para ahorrar batería.</string>
     <string name="editar_mascota">Editar mascota</string>
     <string name="editar_recordatorio">Editar recordatorio</string>
     <string name="eliminando">Eliminando…</string>
+    <string name="canal_recordatorios">Recordatorios de mascotas</string>
+    <string name="titulo_aviso">Cuidado de %1$s</string>
+    <string name="activar_avisos">Permitir avisos</string>
+    <string name="avisos_permitidos">Avisos permitidos. Android puede retrasarlos para ahorrar batería.</string>
+    <string name="avisos_bloqueados">Los avisos están desactivados. Permítelos para recibir tus recordatorios.</string>
 </resources>
