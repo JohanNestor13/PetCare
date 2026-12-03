@@ -263,3 +263,8 @@ Con apoyo de Codex se completaron los avisos locales manteniendo formularios y d
 La principal dificultad fue evitar avisos duplicados y conservar la información del Hito 3. Se agregó ultima_notificacion y se verificó la migración con registros existentes. Pasaron 28 pruebas JVM y 23 de Android; también la compilación y lint, con advertencias de lint pendientes. Las capturas de interfaz se hicieron en una copia temporal del emulador. Un mensaje del lanzador de Android afectó una captura y se repitió.
 
 Se prepararon los tres Word del Hito Final con diagramas PlantUML y evidencia real. El video con la explicación del estudiante y el permiso para hacer público el repositorio siguen pendientes. No se han cambiado fechas de commits para aparentar trabajo en tres días. Falta verificar en un teléfono físico y otras versiones de Android.
+
+
+## Documentos separados del repositorio 03/12/2026
+
+Por indicación del estudiante se retiraron los tres Word de la rama actual y de los adjuntos de la publicación. Las copias locales se conservaron y se simplificaron las explicaciones y el formato. Los documentos anteriores siguen en el historial de Git; no se reescribieron commits ni etiquetas.

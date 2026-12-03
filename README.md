@@ -36,13 +36,9 @@ Resultado del 03/12/2026: 28 pruebas JVM y 23 instrumentadas correctas, sin fall
 - base_de_datos: scripts reales de SQLite.
 - documentacion: los tres Word del Hito Final, diagramas y evidencias.
 
-## Documentos del Hito Final
+## Documentos de entrega
 
-- [Análisis y diseño](documentacion/AnalisisDiseno_PetCare.docx).
-- [Desarrollo y pruebas](documentacion/InformeDesarrolloPruebas_PetCare.docx).
-- [Instalación y uso](documentacion/ManualInstalacionUso_PetCare.docx).
-
-Los documentos del Hito 1 y Hito 3 se conservan en sus rutas originales como historial. Las evidencias finales nuevas están en documentacion/evidencias. Las copias SQLite contienen datos ficticios ingresados en el emulador temporal.
+Los documentos Word se entregan por separado. Los diagramas y las evidencias de las pruebas se conservan en documentacion.
 
 ## Entrega pendiente del propietario
 
