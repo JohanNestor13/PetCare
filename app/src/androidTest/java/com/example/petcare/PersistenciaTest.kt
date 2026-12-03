@@ -122,4 +122,75 @@ class PersistenciaTest {
         assertTrue(servicio.listarMascotas().isEmpty())
         assertTrue(servicio.listarRecordatorios().isEmpty())
     }
+
+    @Test fun esquemaFinalEsVersionDos() {
+        BaseDatos(contexto, nombreBase).use { bd -> assertEquals(2, bd.readableDatabase.version) }
+    }
+
+    @Test fun migracionConservaDatosDelHitoTres() {
+        contexto.openOrCreateDatabase(nombreBase, 0, null).use { db ->
+            val script = contexto.assets.open("01_estructura.sql").bufferedReader().use { it.readText() }
+                .replace("ultima_notificacion INTEGER NOT NULL DEFAULT 0 CHECK(ultima_notificacion >= 0),", "")
+                .replace("PRAGMA user_version = 2", "PRAGMA user_version = 1")
+            for (sql in script.split(";")) if (sql.isNotBlank()) db.execSQL(sql)
+            db.execSQL("INSERT INTO mascotas VALUES(1,'Migracion','migracion','Gato','Mestizo',4.5,1)")
+            db.execSQL("INSERT INTO recordatorios VALUES(1,1,'Consulta','08:30',0,0)")
+        }
+        BaseDatos(contexto, nombreBase).use { bd ->
+            assertEquals(2, bd.readableDatabase.version)
+            assertEquals("Migracion", bd.buscarMascota(1)!!.nombre)
+            assertEquals("Consulta", bd.buscarRecordatorio(1)!!.descripcion)
+            assertEquals(0L, bd.buscarRecordatorio(1)!!.ultimaNotificacion)
+        }
+    }
+
+    @Test fun avisoUnicoNoSeRegistraDosVeces() {
+        val m = mascota()
+        servicio.guardarRecordatorio(Recordatorio(m.id, "Consulta", "10:00", false, false))
+        val r = servicio.listarRecordatorios().first()
+        BaseDatos(contexto, nombreBase).use { bd ->
+            assertTrue(bd.registrarEnvio(r.id, 1000, 100))
+            assertFalse(bd.registrarEnvio(r.id, 2000, 100))
+        }
+    }
+
+    @Test fun avisoDiarioNoSeDuplicaElMismoDia() {
+        val m = mascota()
+        servicio.guardarRecordatorio(Recordatorio(m.id, "Consulta", "10:00", true, false))
+        val r = servicio.listarRecordatorios().first()
+        BaseDatos(contexto, nombreBase).use { bd ->
+            assertTrue(bd.registrarEnvio(r.id, 1000, 100))
+            assertFalse(bd.registrarEnvio(r.id, 2000, 100))
+            assertTrue(bd.registrarEnvio(r.id, 3000, 2500))
+        }
+    }
+
+    @Test fun cumplidoNoGeneraNuevoEnvio() {
+        val m = mascota()
+        servicio.guardarRecordatorio(Recordatorio(m.id, "Consulta", "10:00", false, true))
+        val r = servicio.listarRecordatorios().first()
+        BaseDatos(contexto, nombreBase).use { bd -> assertFalse(bd.registrarEnvio(r.id, 1000, 100)) }
+    }
+
+    @Test fun edicionReiniciaElEnvioParaElNuevoHorario() {
+        val m = mascota()
+        servicio.guardarRecordatorio(Recordatorio(m.id, "Consulta", "10:00", false, false))
+        val r = servicio.listarRecordatorios().first()
+        BaseDatos(contexto, nombreBase).use { it.registrarEnvio(r.id, 1000, 100) }
+        servicio.guardarRecordatorio(r.copy(hora = "12:00"))
+        assertEquals(0L, servicio.buscarRecordatorio(r.id)!!.ultimaNotificacion)
+    }
+
+
+    @Test fun consultaCienMascotasEnMenosDeDosSegundos() {
+        BaseDatos(contexto, nombreBase).use { bd ->
+            for (numero in 1..100) bd.guardarMascota(Mascota("Prueba$numero", "Gato", "Mestizo", 4.0, true))
+            val inicio = android.os.SystemClock.elapsedRealtime()
+            val datos = bd.listarMascotas()
+            val tiempo = android.os.SystemClock.elapsedRealtime() - inicio
+            assertEquals(100, datos.size)
+            assertTrue("Consulta de 100 mascotas: $tiempo ms", tiempo < 2000)
+        }
+    }
+
 }
