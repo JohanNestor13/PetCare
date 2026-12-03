@@ -1,0 +1,9 @@
+{
+  "fecha_local": "2026-12-03",
+  "unitarias": 28,
+  "android": 23,
+  "fallos": 0,
+  "errores": 0,
+  "entorno": "Pixel_6_Pro API 37 temporal",
+  "alcance_aviso": "Receptor y NotificationManager reales; no prueba puntualidad exacta de AlarmManager"
+}

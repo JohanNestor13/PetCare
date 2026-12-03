@@ -62,9 +62,16 @@ class AvisosTest {
     }
 
     private fun capturarAviso() {
+        val inicio = android.content.Intent(contexto,
+            com.example.petcare.controller.MainActivity::class.java)
+        inicio.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        contexto.startActivity(inicio)
+        Thread.sleep(1200)
         val automatizacion = InstrumentationRegistry.getInstrumentation().uiAutomation
-        automatizacion.executeShellCommand("cmd statusbar expand-notifications").close()
-        Thread.sleep(800)
+        automatizacion.executeShellCommand("cmd statusbar expand-notifications").use { salida ->
+            java.io.FileInputStream(salida.fileDescriptor).use { it.readBytes() }
+        }
+        Thread.sleep(5000)
         automatizacion.executeShellCommand("screencap -p /sdcard/Pictures/PetCareFinal-aviso.png").use { salida ->
             java.io.FileInputStream(salida.fileDescriptor).use { it.readBytes() }
         }

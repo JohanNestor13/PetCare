@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="23" failures="0" errors="0" skipped="0" time="10.841" timestamp="2026-12-03T07:28:25" hostname="localhost">
+  <testsuite name="com.example.petcare.AvisosTest" tests="4" failures="0" errors="0" skipped="0" time="6.783" timestamp="2026-12-03T07:28:25" hostname="localhost">
+    <properties>
+      <property name="device" value="Pixel_6_Pro(AVD) - 17" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="eliminarRetiraLaNotificacion" classname="com.example.petcare.AvisosTest" time="0.173" />
+    <testcase name="mensajeDeHorarioAnteriorNoSeEntrega" classname="com.example.petcare.AvisosTest" time="0.031" />
+    <testcase name="marcarCumplidoRetiraLaNotificacion" classname="com.example.petcare.AvisosTest" time="0.054" />
+    <testcase name="receptorPublicaNotificacionReal" classname="com.example.petcare.AvisosTest" time="6.525" />
+  </testsuite>
+  <testsuite name="com.example.petcare.PersistenciaTest" tests="19" failures="0" errors="0" skipped="0" time="1.381" timestamp="2026-12-03T07:28:25" hostname="localhost">
+    <properties>
+      <property name="device" value="Pixel_6_Pro(AVD) - 17" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="avisoDiarioNoSeDuplicaElMismoDia" classname="com.example.petcare.PersistenciaTest" time="0.059" />
+    <testcase name="baseNuevaSinDatosFijos" classname="com.example.petcare.PersistenciaTest" time="0.05" />
+    <testcase name="pendientesBloqueanElBorrado" classname="com.example.petcare.PersistenciaTest" time="0.005" />
+    <testcase name="cumplidosPermitenBorradoEnCascada" classname="com.example.petcare.PersistenciaTest" time="0.102" />
+    <testcase name="avisoUnicoNoSeRegistraDosVeces" classname="com.example.petcare.PersistenciaTest" time="0.003" />
+    <testcase name="edicionReiniciaElEnvioParaElNuevoHorario" classname="com.example.petcare.PersistenciaTest" time="0.166" />
+    <testcase name="cumplidoNoGeneraNuevoEnvio" classname="com.example.petcare.PersistenciaTest" time="0.062" />
+    <testcase name="esquemaFinalEsVersionDos" classname="com.example.petcare.PersistenciaTest" time="0.031" />
+    <testcase name="nombreUnicodeUnico" classname="com.example.petcare.PersistenciaTest" time="0.058" />
+    <testcase name="persisteAlCrearOtroServicio" classname="com.example.petcare.PersistenciaTest" time="0.037" />
+    <testcase name="consultaCienMascotasEnMenosDeDosSegundos" classname="com.example.petcare.PersistenciaTest" time="0.511" />
+    <testcase name="migracionConservaDatosDelHitoTres" classname="com.example.petcare.PersistenciaTest" time="0.054" />
+    <testcase name="sinMascotaNoGuardaRecordatorio" classname="com.example.petcare.PersistenciaTest" time="0.003" />
+    <testcase name="crudRecordatorio" classname="com.example.petcare.PersistenciaTest" time="0.053" />
+    <testcase name="horaInvalidaNoSeGuarda" classname="com.example.petcare.PersistenciaTest" time="0.029" />
+    <testcase name="editarSinCambiarNombreEsValido" classname="com.example.petcare.PersistenciaTest" time="0.03" />
+    <testcase name="crudMascota" classname="com.example.petcare.PersistenciaTest" time="0.029" />
+    <testcase name="sqliteRechazaClaveForaneaInexistente" classname="com.example.petcare.PersistenciaTest" time="0.027" />
+    <testcase name="nombreUnicoSinMayusculasNiEspaciosExternos" classname="com.example.petcare.PersistenciaTest" time="0.072" />
+  </testsuite>
+</testsuites>

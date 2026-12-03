@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.petcare.ReglasNegocioTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-03T07:01:45.569Z" hostname="DESKTOP-ORHP6TF" time="0.081">
+  <properties/>
+  <testcase name="pesoLimite" classname="com.example.petcare.ReglasNegocioTest" time="0.047"/>
+  <testcase name="pesoExcesivo" classname="com.example.petcare.ReglasNegocioTest" time="0.002"/>
+  <testcase name="especieInvalida" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="recordatorioValido" classname="com.example.petcare.ReglasNegocioTest" time="0.003"/>
+  <testcase name="mascotaValida" classname="com.example.petcare.ReglasNegocioTest" time="0.0"/>
+  <testcase name="horaSinCeroInicial" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="recordatorioSinMascota" classname="com.example.petcare.ReglasNegocioTest" time="0.002"/>
+  <testcase name="bloquearBorradoConPendientes" classname="com.example.petcare.ReglasNegocioTest" time="0.002"/>
+  <testcase name="permitirBorradoSinPendientes" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="nombreCorto" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="nombreLargo" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="nombreVacio" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="pesoCero" classname="com.example.petcare.ReglasNegocioTest" time="0.002"/>
+  <testcase name="pesoInfinito" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="minutoFueraDeRango" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="horaFueraDeRango" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="pesoNoNumerico" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="razaVacia" classname="com.example.petcare.ReglasNegocioTest" time="0.0"/>
+  <testcase name="descripcionVacia" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="horaLimite" classname="com.example.petcare.ReglasNegocioTest" time="0.0"/>
+  <testcase name="pesoNegativo" classname="com.example.petcare.ReglasNegocioTest" time="0.001"/>
+  <testcase name="horaVacia" classname="com.example.petcare.ReglasNegocioTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
