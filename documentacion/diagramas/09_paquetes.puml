@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+left to right direction
+package controller {
+  [Activities] as C
+}
+package view {
+  [Adaptadores y Mensajes] as V
+}
+package "res/layout" {
+  [Vistas XML] as X
+}
+package negocio {
+  [PetCareServicio] as S
+  [ReglasNegocio] as R
+  [HorarioRecordatorios] as H
+}
+package model {
+  [Mascota y Recordatorio] as M
+  [BaseDatos] as D
+}
+package avisos {
+  [ProgramadorRecordatorios] as P
+  [RecordatorioReceiver] as N
+  [AvisosRecordatorios] as A
+  [ReinicioReceiver] as B
+}
+database "SQLite local" as DB
+C --> X
+C --> V
+C --> S
+S --> R
+S --> D
+S --> P
+D --> M
+D --> DB
+P --> H
+P --> D
+N --> D
+N --> A
+B --> P
+
+@enduml

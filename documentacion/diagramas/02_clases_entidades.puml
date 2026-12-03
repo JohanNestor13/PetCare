@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+left to right direction
+class Mascota <<data class>> {
+  + nombre: String
+  + especie: String
+  + raza: String
+  + peso: Double
+  + vacunado: Boolean
+  + id: Long
+  --
+  + copy(...): Mascota
+}
+class Recordatorio <<data class>> {
+  + mascotaId: Long
+  + descripcion: String
+  + hora: String
+  + repetir: Boolean
+  + cumplido: Boolean
+  + id: Long
+  + nombreMascota: String
+  + ultimaNotificacion: Long
+  --
+  + copy(...): Recordatorio
+}
+Mascota "1" -- "0..*" Recordatorio : identificada por mascotaId
+note bottom of Recordatorio
+nombreMascota se obtiene del JOIN.
+No es una columna de recordatorios.
+end note
+
+@enduml

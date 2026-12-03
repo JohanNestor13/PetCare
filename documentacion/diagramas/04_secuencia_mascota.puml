@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+participant "Vista XML" as V
+participant "FormMascotaActivity" as C
+participant "PetCareServicio" as S
+participant "ReglasNegocio" as R
+participant "BaseDatos" as D
+V -> C : btnGuardarMascota
+C -> S : guardarMascota()
+S -> R : validarMascota()
+R --> S : Resultado
+alt validación incorrecta
+  S --> C : error
+  C -> V : mostrar mensaje
+else validación correcta
+  S -> D : nombreOcupado()
+  D --> S : ocupado o libre
+  alt ocupado
+    S --> C : NOMBRE_DUPLICADO
+    C -> V : mostrar mensaje
+  else libre
+    S -> D : guardarMascota()
+    D --> S : guardado (Boolean)
+    S --> C : OK
+    C -> V : confirmar y volver
+  end
+end
+
+@enduml

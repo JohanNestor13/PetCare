@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+participant "Vista XML" as V
+participant "DetalleMascotaActivity" as C
+participant "PetCareServicio" as S
+participant "ReglasNegocio" as R
+participant "BaseDatos" as D
+V -> C : btnEliminarMascota
+C -> V : pedir confirmación
+V -> C : confirmar
+C -> S : eliminarMascota()
+S -> D : contarPendientes()
+D --> S : cantidad
+S -> R : validarEliminacion()
+R --> S : Resultado
+alt hay pendientes
+  S --> C : RECORDATORIOS_PENDIENTES
+  C -> V : explicar bloqueo
+else sin pendientes
+  S -> D : eliminarMascota()
+  D -> D : comprobar y borrar en transacción
+  D --> S : resultado
+  S --> C : OK o bloqueo
+  C -> V : actualizar resultado
+end
+
+@enduml
